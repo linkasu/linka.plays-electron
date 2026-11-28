@@ -13340,5 +13340,26 @@
     "text": "Помоги Пусе собрать новогодние шарики.",
     "voice": "jane",
     "path": "/audio/tts/new-year-balls/prompt.mp3"
+  },
+  {
+    "id": "comb-pony.prompt",
+    "game": "comb-pony",
+    "text": "Причеши пони. Веди глазами по гриве.",
+    "voice": "jane",
+    "path": "/audio/tts/comb-pony/prompt.mp3"
+  },
+  {
+    "id": "comb-pony.tail",
+    "game": "comb-pony",
+    "text": "Теперь хвост.",
+    "voice": "jane",
+    "path": "/audio/tts/comb-pony/tail.mp3"
+  },
+  {
+    "id": "comb-pony.done",
+    "game": "comb-pony",
+    "text": "Какая красивая!",
+    "voice": "jane",
+    "path": "/audio/tts/comb-pony/done.mp3"
   }
 ]
