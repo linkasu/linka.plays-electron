@@ -175,7 +175,7 @@ export const games: GameInfo[] = [
     id: "pony-housekeeper",
     title: "Пони-хозяйка",
     description:
-      "Посмотри на то, что нужно сделать на кухне, и пони сделает: помоет посуду, польёт цветок, поставит чайник.",
+      "Целый день пони-хозяйки: посмотри на то, что нужно сделать, и пони сделает — на кухне, в спальне, в ванной, в прихожей, в саду и вечером.",
     selfDescription: "Посмотри, что нужно сделать, и пони сделает.",
     route: "/games/pony-housekeeper",
     category: "gaze-basics",
@@ -184,7 +184,7 @@ export const games: GameInfo[] = [
     status: "therapy-ready",
     // Owner (2026-11-28): new games stay hidden until «выпускаем».
     tags: ["hidden-from-menu"],
-    recommendedSessionSeconds: 90,
+    recommendedSessionSeconds: 150,
     minTargetSizePx: 190,
     defaultDwellMs: 1100,
   },

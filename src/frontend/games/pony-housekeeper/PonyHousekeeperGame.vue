@@ -15,15 +15,20 @@ import {
   chorePhraseAssetId,
   choreTodo,
   freshStates,
-  kitchen,
+  guests,
   roomDone,
+  rooms,
+  totalChores,
   type Chore,
+  type ChoreState,
   type PonyPose,
 } from "./model";
 
 const walkMs = 1300;
 const workMs = 2200;
 const celebrateMs = 3200;
+/** After a room is done: the pony is happy, «Всё сделано!», then the next room opens. */
+const nextRoomMs = 4200;
 
 const router = useRouter();
 const {
@@ -37,7 +42,7 @@ const {
   recordSuccess,
   startSession,
 } = useGameSessionFor("pony-housekeeper", {
-  maxSteps: kitchen.chores.length,
+  maxSteps: totalChores,
   overrides: {
     preset: "gentle",
     targetScale: 1.5,
@@ -55,16 +60,20 @@ const voice = useGamePromptAudio({
   gameId: "pony-housekeeper",
   soundEnabled,
   warmAssetIds: [
-    ...kitchen.chores.map((c) => chorePhraseAssetId(c.id)),
+    ...rooms[0].chores.map((c) => chorePhraseAssetId(c.id)),
     "pony-housekeeper.all-done",
   ],
 });
 
-const room = kitchen;
-const states = reactive(freshStates(room));
+const roomIndex = ref(0);
+const room = computed(() => rooms[roomIndex.value]);
+const states = reactive<Record<string, ChoreState>>(freshStates(rooms[0]));
+/** A new room: the pony appears at the start without walking across. */
+const teleport = ref(false);
+const guestsVisible = computed(() => room.value.id === "evening" && states.door === "done");
 const pony = reactive({
-  x: room.ponyStartX,
-  bottom: room.ponyBottom,
+  x: rooms[0].ponyStartX,
+  bottom: rooms[0].ponyBottom,
   facing: "right" as "left" | "right",
   pose: "stand" as PonyPose,
   happy: false,
@@ -93,16 +102,46 @@ function doChore(chore: Chore) {
   later(walkMs + workMs, () => {
     states[chore.id] = "done";
     pony.pose = "stand";
-    recordSuccess({ targetId: `pony-housekeeper:${chore.id}` });
-    if (roomDone(states)) {
-      pony.happy = true;
-      voice.play(chorePhraseAssetId(chore.id), 0);
-      later(1800, () => voice.play("pony-housekeeper.all-done", 0));
+    recordSuccess({ targetId: `pony-housekeeper:${chore.id}`, room: room.value.id });
+    voice.play(chorePhraseAssetId(chore.id), 0);
+    if (!roomDone(states)) return;
+    pony.happy = true;
+    later(1800, () => voice.play("pony-housekeeper.all-done", 0));
+    if (roomIndex.value >= rooms.length - 1)
       later(1800 + celebrateMs, () => finishSession("max-steps"));
-    } else {
-      voice.play(chorePhraseAssetId(chore.id), 0);
-    }
+    else later(nextRoomMs, () => openRoom(roomIndex.value + 1));
   });
+}
+
+function resetPony() {
+  teleport.value = true;
+  Object.assign(pony, {
+    x: room.value.ponyStartX,
+    bottom: room.value.ponyBottom,
+    facing: "right",
+    pose: "stand",
+    happy: false,
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => (teleport.value = false)));
+}
+
+function openRoom(index: number) {
+  roomIndex.value = index;
+  for (const key of Object.keys(states)) delete states[key];
+  Object.assign(states, freshStates(room.value));
+  resetPony();
+  preload(index);
+}
+
+/** Load the pictures of a room (and the next one) ahead: no blank frame when something changes. */
+function preload(index: number) {
+  for (const r of rooms.slice(index, index + 2)) {
+    new Image().src = gameArtSrc(r.background);
+    for (const c of r.chores) {
+      new Image().src = gameArtSrc(choreTodo(c.id));
+      new Image().src = gameArtSrc(choreDone(c.id));
+    }
+  }
 }
 
 function objectStyle(chore: Chore) {
@@ -129,28 +168,21 @@ const ponyStyle = computed(() => {
 });
 
 const sceneStyle = computed(() => ({
-  backgroundImage: `url("${gameArtSrc(room.background)}")`,
+  backgroundImage: `url("${gameArtSrc(room.value.background)}")`,
 }));
 
 function restart() {
   clearTimers();
-  Object.assign(states, freshStates(room));
-  Object.assign(pony, {
-    x: room.ponyStartX,
-    bottom: room.ponyBottom,
-    facing: "right",
-    pose: "stand",
-    happy: false,
-  });
+  openRoom(0);
   startSession();
 }
 
 onMounted(() => {
   voice.warm();
-  // Load every picture now: no blank frame when the pony changes pose or a chore is done.
-  for (const chore of room.chores) new Image().src = gameArtSrc(choreDone(chore.id));
-  for (const pose of ["wash", "water", "kettle"])
+  preload(0);
+  for (const pose of ["wash", "water", "kettle", "sweep", "wipe", "basket", "tray"])
     new Image().src = gameArtSrc(`pony-housekeeper/pony-${pose}`);
+  for (const guest of guests) new Image().src = gameArtSrc(guest);
 });
 
 onUnmounted(() => {
@@ -174,7 +206,7 @@ onUnmounted(() => {
       @resume="resumeSession"
     />
 
-    <div class="scene" :style="sceneStyle" role="img" aria-label="Кухня пони">
+    <div :key="room.id" class="scene" :style="sceneStyle" role="img" :aria-label="room.title">
       <GameDwellButton
         v-for="chore in room.chores"
         :key="chore.id"
@@ -202,11 +234,26 @@ onUnmounted(() => {
         </template>
       </GameDwellButton>
 
+      <div v-if="guestsVisible" class="guests" aria-label="Пришли гости">
+        <img
+          v-for="(guest, i) in guests"
+          :key="guest"
+          class="guest"
+          :style="{ '--i': i }"
+          :src="gameArtSrc(guest)"
+          alt=""
+        />
+      </div>
+
       <img
         :class="[
           'pony',
           `pony--${pony.facing}`,
-          { 'pony--happy': pony.happy, 'pony--working': pony.pose !== 'stand' },
+          {
+            'pony--happy': pony.happy,
+            'pony--working': pony.pose !== 'stand',
+            'pony--teleport': teleport,
+          },
         ]"
         :style="ponyStyle"
         :src="gameArtSrc(`pony-housekeeper/pony-${pony.pose}`)"
@@ -323,6 +370,45 @@ onUnmounted(() => {
   transition:
     left var(--walk-ms) ease-in-out,
     top var(--walk-ms) ease-in-out;
+}
+
+.pony--teleport {
+  transition: none;
+}
+
+/* Guests come in through the door and stand by the table. */
+.guests {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.guest {
+  animation: guest-in 1.2s ease-out both;
+  animation-delay: calc(var(--i) * 0.35s);
+  block-size: 30%;
+  inset-block-end: 2%;
+  inset-inline-start: calc(30% + var(--i) * 9%);
+  object-fit: contain;
+  position: absolute;
+  transform: scaleX(-1);
+}
+
+@keyframes guest-in {
+  from {
+    opacity: 0;
+    translate: 60% 0;
+  }
+}
+
+.scene {
+  animation: room-in 0.6s ease-out;
+}
+
+@keyframes room-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .pony--left {

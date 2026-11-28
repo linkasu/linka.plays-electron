@@ -2,9 +2,10 @@
 // housework. Look at something that needs doing — the dirty dishes, a wilted flower, a cold
 // kettle — and the pony walks there and does it. No mistakes: any chore, in any order. While
 // the pony works the other chores rest, so stray looks do not queue up.
-// First room: the kitchen with three chores, to try with the tester before more rooms.
+// A day in the pony's house: kitchen → bedroom → bathroom → hall → garden → evening, three
+// chores per room. When a room is done the next one opens; in the evening guests come.
 
-export type PonyPose = "stand" | "wash" | "water" | "kettle";
+export type PonyPose = "stand" | "wash" | "water" | "kettle" | "sweep" | "wipe" | "basket" | "tray";
 export type ChoreState = "todo" | "doing" | "done";
 
 export type Chore = {
@@ -23,6 +24,8 @@ export type Chore = {
 
 export type Room = {
   id: string;
+  /** Read by screen readers: what the scene shows. */
+  title: string;
   background: string;
   ponyStartX: number;
   ponyBottom: number;
@@ -31,6 +34,7 @@ export type Room = {
 
 export const kitchen: Room = {
   id: "kitchen",
+  title: "Кухня",
   background: "pony-housekeeper/kitchen",
   ponyStartX: 0.5,
   ponyBottom: 0.97,
@@ -67,6 +71,69 @@ export const kitchen: Room = {
     },
   ],
 };
+
+const chore = (
+  id: string,
+  pose: PonyPose,
+  x: number,
+  bottom: number,
+  width: number,
+  ponyX: number,
+  facing: Chore["facing"],
+): Chore => ({ id, pose, x, bottom, width, ponyX, ponyBottom: 0.97, facing });
+
+/** `start`: where the pony waits when the room opens — a free spot, not in front of a chore. */
+const room = (id: string, title: string, start: number, chores: Chore[]): Room => ({
+  id,
+  title,
+  background: `pony-housekeeper/${id}`,
+  ponyStartX: start,
+  ponyBottom: 0.97,
+  chores,
+});
+
+export const rooms: Room[] = [
+  kitchen,
+  // Places measured on the room pictures (fractions of the 16:9 scene).
+  room("bedroom", "Спальня", 0.78, [
+    chore("bed", "wipe", 0.18, 0.95, 0.3, 0.42, "left"),
+    chore("toys", "basket", 0.5, 0.93, 0.2, 0.33, "right"),
+    chore("shelf", "wipe", 0.85, 0.55, 0.22, 0.68, "right"),
+  ]),
+  room("bathroom", "Ванная", 0.76, [
+    chore("laundry", "wash", 0.15, 0.95, 0.22, 0.34, "left"),
+    chore("line", "basket", 0.47, 0.95, 0.28, 0.67, "left"),
+    // Above the sink of the background.
+    chore("mirror", "wipe", 0.835, 0.43, 0.15, 0.68, "right"),
+  ]),
+  room("hall", "Прихожая", 0.86, [
+    chore("trash", "basket", 0.17, 0.95, 0.17, 0.35, "left"),
+    chore("floor", "sweep", 0.42, 0.97, 0.22, 0.27, "right"),
+    chore("boots", "wash", 0.68, 0.96, 0.17, 0.85, "left"),
+  ]),
+  room("garden", "Сад", 0.63, [
+    chore("flowers", "water", 0.15, 0.95, 0.24, 0.34, "left"),
+    chore("apples", "basket", 0.47, 0.95, 0.18, 0.33, "right"),
+    chore("kitten", "tray", 0.8, 0.95, 0.19, 0.64, "right"),
+  ]),
+  room("evening", "Вечер в гостиной", 0.645, [
+    chore("table", "tray", 0.18, 0.95, 0.28, 0.38, "left"),
+    chore("lamp", "stand", 0.5, 0.92, 0.2, 0.33, "right"),
+    // Stands where the background door was erased.
+    chore("door", "stand", 0.84, 0.8, 0.3, 0.66, "right"),
+  ]),
+];
+
+/** The other five ponies come for tea when the evening door is opened. */
+export const guests = [
+  "comb-pony/pony-1",
+  "comb-pony/pony-2",
+  "comb-pony/pony-3",
+  "comb-pony/pony-5",
+  "comb-pony/pony-6",
+];
+
+export const totalChores = rooms.reduce((sum, r) => sum + r.chores.length, 0);
 
 export function choreTodo(id: string) {
   return `pony-housekeeper/${id}-todo`;
