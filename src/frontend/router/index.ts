@@ -94,6 +94,7 @@ import NewYearBallsGame from "../games/new-year-balls/NewYearBallsGame.vue";
 import RailsGame from "../games/rails/RailsGame.vue";
 import ReversiLightGame from "../games/reversi-light/ReversiLightGame.vue";
 import RobotVacuumGame from "../games/robot-vacuum/RobotVacuumGame.vue";
+import CombPonyGame from "../games/comb-pony/CombPonyGame.vue";
 import PonyBandGame from "../games/pony-band/PonyBandGame.vue";
 import SandGardenGame from "../games/sand-garden/SandGardenGame.vue";
 import SandwichGame from "../games/sandwich/SandwichGame.vue";
@@ -175,6 +176,7 @@ const gameComponentsById: Record<string, Component> = {
   "sun-rays": SunRaysGame,
   "snowflakes": SnowflakesGame,
   "moon-path": MoonPathGame,
+  "comb-pony": CombPonyGame,
   "pony-band": PonyBandGame,
   "sand-garden": SandGardenGame,
   "sea-shells": SeaShellsGame,
