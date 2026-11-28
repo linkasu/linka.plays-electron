@@ -13361,5 +13361,40 @@
     "text": "Какая красивая!",
     "voice": "jane",
     "path": "/audio/tts/comb-pony/done.mp3"
+  },
+  {
+    "id": "pony-housekeeper.prompt",
+    "game": "pony-housekeeper",
+    "text": "Посмотри, что нужно сделать, и пони сделает.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/prompt.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.dishes",
+    "game": "pony-housekeeper",
+    "text": "Пони помыла посуду.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-dishes.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.flower",
+    "game": "pony-housekeeper",
+    "text": "Пони полила цветок.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-flower.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.kettle",
+    "game": "pony-housekeeper",
+    "text": "Пони поставила чайник.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-kettle.mp3"
+  },
+  {
+    "id": "pony-housekeeper.all-done",
+    "game": "pony-housekeeper",
+    "text": "Всё сделано!",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/all-done.mp3"
   }
 ]

@@ -172,6 +172,23 @@ export const games: GameInfo[] = [
     defaultDwellMs: 1100,
   },
   {
+    id: "pony-housekeeper",
+    title: "Пони-хозяйка",
+    description:
+      "Посмотри на то, что нужно сделать на кухне, и пони сделает: помоет посуду, польёт цветок, поставит чайник.",
+    selfDescription: "Посмотри, что нужно сделать, и пони сделает.",
+    route: "/games/pony-housekeeper",
+    category: "gaze-basics",
+    icon: "mdi-broom",
+    skills: ["choice", "fixation", "attention-shift"],
+    status: "therapy-ready",
+    // Owner (2026-11-28): new games stay hidden until «выпускаем».
+    tags: ["hidden-from-menu"],
+    recommendedSessionSeconds: 90,
+    minTargetSizePx: 190,
+    defaultDwellMs: 1100,
+  },
+  {
     id: "aquarium",
     title: "Аквариум",
     description: "Смотри в аквариум: рыбки подплывают к взгляду и получают корм.",
