@@ -1,7 +1,8 @@
 name: Web preview
 
 # Publishes the renderer as a static site so games can be opened by link:
-# `main` goes to the site root, every pull request gets `preview/pr-<number>/`.
+# `main` goes to the site root, `develop` to `preview/develop/` (the test build:
+# unreleased games are in its menus), every pull request gets `preview/pr-<number>/`.
 #
 # Previews for closed pull requests are dropped by the next publish to the site
 # root, not by a "pull request closed" event: a merge fires both, and two force
@@ -14,7 +15,7 @@ name: Web preview
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
     types: [opened, synchronize, reopened]
 
@@ -44,12 +45,15 @@ jobs:
 
       - run: npm ci
 
+      # Test builds (develop and pull requests into it) list unreleased games in the menus.
       - run: npm run build:web
+        env:
+          VITE_SHOW_UNRELEASED_GAMES: ${{ (github.ref_name == 'develop' || github.base_ref == 'develop') && 'true' || '' }}
 
       # Only for the site root: which previews are still wanted. Kept out of the
       # publish script so the script stays testable without GitHub.
       - name: List open pull requests
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref_name == 'main'
         id: open
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -62,9 +66,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Empty means the site root.
-          TARGET: ${{ github.event_name == 'pull_request' && format('preview/pr-{0}', github.event.pull_request.number) || '' }}
-          # Only a root publish reconciles previews.
-          PRUNE_PREVIEWS: ${{ github.event_name == 'push' && '1' || '' }}
+          TARGET: ${{ github.event_name == 'pull_request' && format('preview/pr-{0}', github.event.pull_request.number) || (github.ref_name == 'develop' && 'preview/develop' || '') }}
+          # Only a root publish reconciles previews (preview/develop is not a pull request preview and stays).
+          PRUNE_PREVIEWS: ${{ github.event_name == 'push' && github.ref_name == 'main' && '1' || '' }}
           KEEP_PREVIEWS: ${{ steps.open.outputs.numbers }}
         run: bash .github/scripts/publish-web-preview.sh
 

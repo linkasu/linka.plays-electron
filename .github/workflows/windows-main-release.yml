@@ -1,8 +1,11 @@
 name: Windows main release
 
+# main: the tested package of what is released. develop: a test installer
+# (0.1.23-dev.N) with unreleased games in the menus, for the tester. Neither is
+# published to users: that is release.yml, by a v3.x.y tag only.
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
 
 permissions:
   contents: read
@@ -34,7 +37,7 @@ jobs:
     needs: verify
     runs-on: windows-2022
     concurrency:
-      group: windows-main-build
+      group: windows-${{ github.ref_name }}-build
       cancel-in-progress: true
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: false
@@ -52,9 +55,12 @@ jobs:
       - run: npm ci
       - name: Version and build checked commit
         shell: bash
+        env:
+          VITE_SHOW_UNRELEASED_GAMES: ${{ github.ref_name == 'develop' && 'true' || '' }}
         run: |
           set -euo pipefail
-          npm version --no-git-tag-version "0.1.23-beta.${GITHUB_RUN_NUMBER}"
+          if [ "${GITHUB_REF_NAME}" = "develop" ]; then channel=dev; else channel=beta; fi
+          npm version --no-git-tag-version "0.1.23-${channel}.${GITHUB_RUN_NUMBER}"
           npm pkg set "buildSha=${GITHUB_SHA}"
           npm run build:native
           npm run build

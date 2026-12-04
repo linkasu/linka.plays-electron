@@ -17,7 +17,15 @@ export type GameInfo = {
 
 export type GameStatus = "planned" | "mvp" | "therapy-ready" | "polished";
 export type GameStabilityStatus = "needs-check" | "prefixed" | "publish" | "archived";
-export type GameTag = "hidden-from-menu";
+/**
+ * hidden-from-menu: kept only for old links, never in a menu.
+ * unreleased: a new game that is not released yet (owner, 2026-12-04: «выпускаем» decides).
+ * It is in the menus of test builds from `develop` and hidden in release builds from `main`.
+ */
+export type GameTag = "hidden-from-menu" | "unreleased";
+
+/** Set for builds from `develop` and its pull requests (CI env VITE_SHOW_UNRELEASED_GAMES). */
+export const showUnreleasedGames = import.meta.env.VITE_SHOW_UNRELEASED_GAMES === "true";
 
 export const gameCategoryOrder = [
   "gaze-basics",
@@ -167,6 +175,7 @@ export const games: GameInfo[] = [
     skills: ["smooth-pursuit", "fixation"],
     status: "therapy-ready",
     stabilityStatus: "publish",
+    tags: ["unreleased"],
     recommendedSessionSeconds: 150,
     minTargetSizePx: 190,
     defaultDwellMs: 1100,
@@ -182,8 +191,9 @@ export const games: GameInfo[] = [
     icon: "mdi-broom",
     skills: ["choice", "fixation", "attention-shift"],
     status: "therapy-ready",
-    // Owner (2026-11-28): new games stay hidden until «выпускаем».
-    tags: ["hidden-from-menu"],
+    stabilityStatus: "publish",
+    // Owner (2026-11-28): new games stay out of released menus until «выпускаем».
+    tags: ["unreleased"],
     recommendedSessionSeconds: 150,
     minTargetSizePx: 190,
     defaultDwellMs: 1100,
@@ -2291,7 +2301,14 @@ export const games: GameInfo[] = [
 
 export type GroupGamesByCategoryOptions = {
   excludeArchived?: boolean;
+  /** Defaults to the build flag: test builds from develop show unreleased games. */
+  showUnreleased?: boolean;
 };
+
+export function isInMenu(game: GameInfo, showUnreleased = showUnreleasedGames) {
+  if (game.tags?.includes("hidden-from-menu")) return false;
+  return showUnreleased || !game.tags?.includes("unreleased");
+}
 
 export function groupGamesByCategory(
   inputGames: GameInfo[] = games,
@@ -2307,7 +2324,7 @@ export function groupGamesByCategory(
       games: inputGames.filter(
         (game) =>
           game.category === category &&
-          !game.tags?.includes("hidden-from-menu") &&
+          isInMenu(game, options.showUnreleased) &&
           (!options.excludeArchived || resolveGameStabilityStatus(game) !== "archived"),
       ),
     }))
