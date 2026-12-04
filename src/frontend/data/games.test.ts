@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findGame, groupGamesByCategory, resolveGameStabilityStatus } from "./games";
+import { findGame, groupGamesByCategory, isInMenu, resolveGameStabilityStatus } from "./games";
 
 describe("game registry", () => {
   it.each([
@@ -12,6 +12,23 @@ describe("game registry", () => {
     expect(game && resolveGameStabilityStatus(game)).toBe("archived");
     expect(game?.tags).toContain("hidden-from-menu");
     expect(groupGamesByCategory().flatMap((group) => group.games)).not.toContainEqual(game);
+  });
+
+  it("shows unreleased games only in test builds from develop", () => {
+    for (const id of ["comb-pony", "pony-housekeeper"]) {
+      const game = findGame(id)!;
+      expect(game.tags).toContain("unreleased");
+      expect(isInMenu(game, false)).toBe(false);
+      expect(isInMenu(game, true)).toBe(true);
+      const inMenu = (show: boolean) =>
+        groupGamesByCategory(undefined, { showUnreleased: show }).flatMap((group) => group.games);
+      expect(inMenu(false)).not.toContainEqual(game);
+      expect(inMenu(true)).toContainEqual(game);
+      // Still routable by link in every build.
+      expect(game.route).toBe(`/games/${id}`);
+    }
+    // Old compatibility entries stay out of every menu.
+    expect(isInMenu(findGame("bubble-pop")!, true)).toBe(false);
   });
 
   it("keeps reading and action-task copy aligned with the games", () => {
