@@ -13361,5 +13361,145 @@
     "text": "Какая красивая!",
     "voice": "jane",
     "path": "/audio/tts/comb-pony/done.mp3"
+  },
+  {
+    "id": "pony-housekeeper.prompt",
+    "game": "pony-housekeeper",
+    "text": "Посмотри, что нужно сделать, и пони сделает.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/prompt.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.dishes",
+    "game": "pony-housekeeper",
+    "text": "Пони помыла посуду.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-dishes.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.flower",
+    "game": "pony-housekeeper",
+    "text": "Пони полила цветок.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-flower.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.kettle",
+    "game": "pony-housekeeper",
+    "text": "Пони поставила чайник.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-kettle.mp3"
+  },
+  {
+    "id": "pony-housekeeper.all-done",
+    "game": "pony-housekeeper",
+    "text": "Всё сделано!",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/all-done.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.bed",
+    "game": "pony-housekeeper",
+    "text": "Пони заправила кровать.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-bed.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.toys",
+    "game": "pony-housekeeper",
+    "text": "Пони убрала игрушки.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-toys.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.shelf",
+    "game": "pony-housekeeper",
+    "text": "Пони вытерла пыль.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-shelf.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.laundry",
+    "game": "pony-housekeeper",
+    "text": "Пони постирала бельё.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-laundry.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.line",
+    "game": "pony-housekeeper",
+    "text": "Пони повесила бельё.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-line.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.mirror",
+    "game": "pony-housekeeper",
+    "text": "Пони помыла зеркало.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-mirror.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.floor",
+    "game": "pony-housekeeper",
+    "text": "Пони подмела пол.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-floor.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.trash",
+    "game": "pony-housekeeper",
+    "text": "Пони вынесла мусор.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-trash.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.boots",
+    "game": "pony-housekeeper",
+    "text": "Пони помыла сапожки.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-boots.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.flowers",
+    "game": "pony-housekeeper",
+    "text": "Пони полила цветы.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-flowers.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.apples",
+    "game": "pony-housekeeper",
+    "text": "Пони собрала яблоки.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-apples.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.kitten",
+    "game": "pony-housekeeper",
+    "text": "Пони покормила котёнка.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-kitten.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.table",
+    "game": "pony-housekeeper",
+    "text": "Пони накрыла на стол.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-table.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.lamp",
+    "game": "pony-housekeeper",
+    "text": "Пони зажгла лампу.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-lamp.mp3"
+  },
+  {
+    "id": "pony-housekeeper.done.door",
+    "game": "pony-housekeeper",
+    "text": "Пришли гости!",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/done-door.mp3"
   }
 ]
