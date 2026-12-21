@@ -8,12 +8,14 @@ import "./styles/appearance.css";
 
 import { createApp } from "vue";
 import App from "./App.vue";
+import { installCanvasRecovery } from "./core/canvasRecovery";
 import { gazeTargetSnapshot } from "./core/domGazeTargetCoordinator";
 import { installGlobalMetricsErrorHandlers, recordMetricsEvent } from "./core/telemetry";
 import router from "./router";
 import vuetify from "./plugins/vuetify";
 
 installGlobalMetricsErrorHandlers();
+installCanvasRecovery();
 router.afterEach((route) => {
   if (typeof route.name === "string")
     recordMetricsEvent({ eventName: "page_viewed", properties: { page: route.name } });

@@ -97,6 +97,8 @@ function resizeCanvas() {
   canvas.style.height = `${window.innerHeight}px`;
   ctx = canvas.getContext("2d") ?? undefined;
   ctx?.setTransform(ratio, 0, 0, ratio, 0, 0);
+  // After a video driver failure the recoloured locks are blank too: paint them again.
+  tintedTangles.clear();
 }
 
 function hudClearance() {

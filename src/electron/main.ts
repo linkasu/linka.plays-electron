@@ -196,6 +196,15 @@ app.whenReady().then(async () => {
   await createWindow();
 });
 
+// The GPU process restarts by itself; without this record such failures (a black window for a
+// moment) are invisible to us.
+app.on("child-process-gone", (_event, details) => {
+  if (details.type !== "GPU" || details.reason === "clean-exit") return;
+  privacyController?.telemetry?.recordError("gpu.crash", {
+    constructor: { name: "GpuProcessGone" },
+  });
+});
+
 process.on("uncaughtExceptionMonitor", (error) => {
   privacyController?.telemetry?.recordError("electron.main", error);
 });

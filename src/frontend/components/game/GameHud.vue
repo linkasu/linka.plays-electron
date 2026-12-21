@@ -284,10 +284,6 @@ function togglePause() {
   min-inline-size: clamp(9rem, 13vw, 11.5rem);
 }
 
-.self-gaze-action :deep(.dwell-button) {
-  backdrop-filter: blur(0.55rem);
-}
-
 .self-gaze-action :deep(.dwell-button--active) {
   opacity: 1;
 }
