@@ -2,7 +2,7 @@
   position: relative;
   height: 100dvh;
   overflow: hidden;
-  background: #fff0d6;
+  background: #fff6e3;
   .playfield {
     position: absolute;
     inset: var(--game-hud-clearance, 10.5rem) 0 0;
@@ -12,85 +12,58 @@
   .frozen * {
     animation-play-state: paused !important;
   }
-
-  .theatre,
-  .meadow {
+  img {
+    pointer-events: none;
+    user-select: none;
+    object-fit: contain;
+  }
+  .backdrop {
     position: absolute;
     inset: 0;
-  }
-  .theatre {
-    background:
-      radial-gradient(ellipse 32% 12% at 50% 87%, #ffdb85 0 88%, #da6a35 90% 94%, transparent 95%),
-      linear-gradient(transparent 77%, #d78854 77%, #ffbf74),
-      conic-gradient(from -24deg at 50% -40%, #ffffff24 48deg, transparent 49deg),
-      radial-gradient(ellipse at bottom, #bf84ec, #35216b 85%);
-    i {
-      position: absolute;
-      color: #ffdf88;
-      font-size: 5cqmin;
-    }
-    &::before,
-    &::after {
-      content: "";
-      position: absolute;
-      top: -42%;
-      height: 130%;
-      width: 35%;
-      border-radius: 0 0 98% 0;
-      background: repeating-linear-gradient(105deg, #7c123d, #dc3455 8%, #941444 14%);
-      border-bottom: 1.6cqmin solid #ffbd55;
-    }
-    &::after {
-      right: 0;
-      transform: scaleX(-1);
-    }
-  }
-  .meadow {
-    background:
-      radial-gradient(ellipse 70% 48% at 20% 106%, #95ce5a 99%, transparent 100%),
-      radial-gradient(ellipse 80% 60% at 95% 110%, #64b779 99%, transparent 100%),
-      linear-gradient(#78d9fa, #fffcce 80%);
-  }
-  .sun {
-    position: absolute;
-    left: 8%;
-    top: 7%;
-    width: 15cqmin;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: #ffde60;
-    box-shadow: 0 0 0 2cqmin #fff5a665;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
   }
   .actor {
     position: absolute;
-    width: min(44cqw, 76cqh);
-    bottom: 6%;
+    width: min(43cqw, 76cqh);
+    height: 74%;
+    bottom: 12%;
     left: 50%;
-    transform: translateX(-50%);
+    translate: -50% 0;
   }
-  .actor > .pony {
-    display: block;
+  .actor img {
     width: 100%;
-    overflow: visible;
+    height: 100%;
+    object-position: center bottom;
+    filter: drop-shadow(0 0.8cqmin 0.5cqmin #56220633);
   }
-  .reward {
-    position: absolute;
-    right: -2%;
-    top: 0;
-    color: #ff4d65;
-    font: bold 12cqmin sans-serif;
-    text-shadow: 0 0.4rem white;
-    animation: pony-love 1.8s both;
+  .actor.jump {
+    animation: pony-jump 1.8s ease-in-out;
+  }
+  .actor.bow {
+    animation: pony-bow 1.8s ease-in-out;
+  }
+  .actor.spin {
+    animation: pony-spin 1.8s ease-in-out;
+  }
+  &.feed-pony .actor {
+    left: 49%;
+    width: min(40cqw, 76cqh);
+    bottom: 14%;
+  }
+  .actor.eat {
+    animation: pony-chew 0.32s ease-in-out 2;
+  }
+  .actor.happy {
+    animation: pony-cheer 0.6s ease-in-out;
   }
   .trough {
     position: absolute;
-    bottom: 0;
-    right: -4%;
-    width: 47%;
-    height: 18%;
-    background: repeating-linear-gradient(#ab592f, #d47c44 40%, #87371e 45%);
-    border: solid 0.8cqmin #783919;
-    border-radius: 1rem 1rem 35% 35%;
+    left: 60%;
+    bottom: 3%;
+    width: min(25cqw, 49cqh);
+    translate: -50% 0;
   }
   .choices {
     position: absolute;
@@ -108,8 +81,15 @@
     left: auto;
     right: 3%;
   }
+  .choice.jump {
+    top: 26%;
+  }
+  .choice.bow {
+    top: 74%;
+  }
   .choice .dwell-button {
     padding: 0 !important;
+    align-items: center;
     box-shadow: none;
     background: transparent !important;
     overflow: visible;
@@ -130,126 +110,46 @@
   .treat {
     width: 100%;
     height: 100%;
-    border-radius: 1.5rem;
-    background: #fff8df;
-    border: 0.8cqmin solid #ffc956;
-    box-shadow: 0 0.8cqmin #9c5638;
-    display: grid;
-    place-items: center;
-  }
-  .movement .pony {
-    width: 76%;
-    margin-top: 11%;
-  }
-  .movement .arrow {
-    position: absolute;
-    top: 3%;
-    left: 4%;
-    width: 25%;
-  }
-  .jump {
-    top: 26%;
-  }
-  .bow {
-    top: 74%;
-  }
-  .movement .pony .tail {
-    animation: none;
-  }
-  .bow .movement .pony {
-    transform: rotate(20deg);
-  }
-  .jump .movement .pony {
-    transform: rotate(-18deg);
+    padding: 2cqmin;
+    border-radius: 1.6rem;
+    background: #fff9e9;
+    border: 0.75cqmin solid #ffbd51;
+    box-shadow: 0 0.8cqmin #963d23;
   }
   .working .movement {
     background: #ffe488;
-  }
-  .treat > * {
-    width: 83%;
-    height: 83%;
-    object-fit: contain;
-    min-height: 0;
   }
   .treat {
     border-radius: 50%;
     background: #fffaf0;
     border-color: #fff;
-    box-shadow: 0 1.3cqmin #568e9b;
+    box-shadow: 0 1cqmin #54804780;
+  }
+  .treat img {
+    width: 100%;
+    height: 100%;
+  }
+  &.feed-pony .choice {
+    top: 63%;
   }
   &.feed-pony .used {
     visibility: hidden;
   }
-  &.feed-pony .working {
-    animation: pony-food 1.7s both;
-    --travel: calc(47cqw - min(12cqw, 21cqh) + min(14cqw, 24cqh));
+  &.feed-pony .working .treat {
+    animation: pony-food 1.1s both;
+    --travel: calc(57cqw - min(12cqw, 21cqh));
   }
-  &.feed-pony .working:last-child {
-    --travel: calc(-47cqw + min(12cqw, 21cqh) + min(14cqw, 24cqh));
-  }
-  &.brush-teeth .playfield {
-    background: #ffa837;
-  }
-  .face {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 11% 7% at 14% 20%, #f78143, transparent),
-      radial-gradient(ellipse 11% 7% at 86% 20%, #f78143, transparent);
-  }
-  .eye {
-    position: absolute;
-    top: 0.6%;
-    width: 15cqmin;
-    height: 18cqmin;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 64% 38%, white 9%, transparent 10%),
-      radial-gradient(ellipse at 50% 46%, #351e1c 47%, #87422a 49% 55%, white 56%);
-    border: 0.6cqmin solid #663224;
-  }
-  .eye.left {
-    left: 23%;
-  }
-  .eye.right {
-    right: 23%;
-  }
-  .nose {
-    position: absolute;
-    left: 35%;
-    width: 30%;
-    top: 6%;
-    height: 18%;
-    background:
-      radial-gradient(ellipse 5% 13% at 31% 55%, #a65329 95%, transparent),
-      radial-gradient(ellipse 5% 13% at 69% 55%, #a65329 95%, transparent), #ffcd77;
-    border-radius: 50%;
-  }
-  .mane {
-    position: absolute;
-    top: -15%;
-    width: 50%;
-    left: 25%;
-    height: 20%;
-    border-radius: 50%;
-    background: #9e4929;
-    box-shadow:
-      -8cqw -1cqh #723418,
-      9cqw -2cqh #74331b;
-    transform: rotate(-3deg);
+  &.feed-pony .working:last-child .treat {
+    --travel: calc(-37cqw + min(12cqw, 21cqh));
   }
   &.brush-teeth .choices {
-    inset: 21% auto 2% 50%;
+    inset: 26% auto 4% 50%;
     transform: translateX(-50%);
-    width: min(94cqw, 150cqh);
-    background: radial-gradient(ellipse 43% 25% at 50% 100%, #e96e82 98%, transparent), #792639;
-    border: 1cqmin solid #ad4629;
-    border-radius: 15% / 30%;
+    width: min(87cqw, 146cqh);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(2, 1fr);
     gap: 6cqh 7cqh;
-    padding: 2cqh 7cqh;
   }
   &.brush-teeth .choice {
     position: relative;
@@ -260,100 +160,138 @@
     min-height: 0;
     min-width: 0;
   }
-  @container (max-height: 37rem) {
-    &.brush-teeth .choices {
-      inset-block-start: 11%;
-      width: min(96cqw, 185cqh);
-      padding: 1cqh 6cqh 2cqh;
-      gap: 6cqh 7cqh;
-    }
-    .face {
-      transform: scaleY(0.53);
-      transform-origin: top;
-    }
-  }
-  .enamel {
+  .tooth {
+    position: absolute;
     width: 100%;
     height: 100%;
-    display: grid;
-    place-items: center;
-    position: absolute;
-    inset: 0;
-    border-radius: 22% 22% 32% 32%;
-    background: linear-gradient(#fff4c9, #ffdf94);
-    box-shadow: inset 0 -1.2cqmin #d6984e;
+    object-fit: fill;
   }
-  .enamel svg {
-    height: 95%;
-    position: absolute;
+  .choice:nth-child(even) .tooth {
+    scale: -1 1;
   }
-  .used .enamel {
-    background: white;
-    box-shadow: inset 0 -1.2cqmin #d4efff;
+  .choice.working {
+    z-index: 2;
   }
   .shine {
-    color: #61c7ec;
-    font-size: 10cqmin;
-  }
-  .toothbrush {
     position: absolute;
-    z-index: 3;
-    top: 48%;
-    left: 20%;
-    width: 110%;
-    height: 13%;
-    border-radius: 2rem;
-    background: #1aabc4;
-    border: 0.5cqmin solid #13577c;
-    transform: rotate(-14deg);
-    animation: pony-scrub 0.32s ease-in-out infinite alternate;
+    right: 3%;
+    top: 0;
+    width: 33%;
+    animation: pony-shine 0.55s ease-out;
   }
-  .toothbrush::before {
-    content: "";
+  .brush {
     position: absolute;
-    bottom: 100%;
-    left: 5%;
-    width: 40%;
-    height: 210%;
-    background: repeating-linear-gradient(90deg, white 0 8%, #8cdaff 8% 12%);
-    border: 0.4cqmin solid #387fb0;
-    border-radius: 0.5rem;
+    top: 18%;
+    left: 1%;
+    width: 134%;
+    rotate: -15deg;
+    animation: pony-scrub 0.3s ease-in-out infinite alternate;
+  }
+  .choice:nth-child(3n) .brush {
+    scale: -1 1;
+    left: auto;
+    right: 1%;
+    rotate: 15deg;
+  }
+  @container (max-height: 37rem) {
+    &.brush-teeth .backdrop {
+      height: 118%;
+      top: -17%;
+    }
+    &.brush-teeth .choices {
+      inset-block: 13% 5%;
+      width: min(89cqw, 157cqh);
+    }
   }
 }
-@keyframes pony-love {
+@keyframes pony-jump {
   0%,
-  30% {
-    opacity: 0;
-  }
-  65% {
-    opacity: 1;
-  }
   100% {
-    opacity: 0;
-    transform: translateY(-50%);
+    transform: translateY(0);
+  }
+  40%,
+  56% {
+    transform: translateY(-15%);
+  }
+}
+@keyframes pony-bow {
+  0%,
+  100% {
+    transform: translateY(-5%);
+  }
+  45%,
+  70% {
+    transform: translateY(3%);
+  }
+}
+@keyframes pony-spin {
+  0%,
+  100% {
+    translate: -50% 0;
+  }
+  25% {
+    translate: -41% -4%;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  26% {
+    translate: -41% -4%;
+    scale: -1 1;
+  }
+  50% {
+    translate: -50% -9%;
+    scale: -1 1;
+  }
+  75% {
+    translate: -59% -4%;
+    scale: -1 1;
+    animation-timing-function: step-end;
+  }
+  76% {
+    translate: -59% -4%;
+    scale: 1;
+  }
+}
+@keyframes pony-chew {
+  50% {
+    transform: translateY(2%);
+  }
+}
+@keyframes pony-cheer {
+  50% {
+    transform: translateY(-6%);
   }
 }
 @keyframes pony-food {
   0% {
-    transform: translateY(-50%);
+    transform: translate(0, 0);
   }
   45% {
-    transform: translate(var(--travel), calc(-50% + 15cqh)) scale(0.36);
+    transform: translate(var(--travel), 9cqh) scale(0.43);
   }
-  62%,
+  74%,
   100% {
-    transform: translate(var(--travel), calc(-50% + 15cqh)) scale(0);
+    transform: translate(var(--travel), 6cqh) scale(0);
   }
 }
 @keyframes pony-scrub {
   from {
-    translate: -24% 14%;
+    translate: -17% 12%;
   }
   to {
-    translate: 13% -14%;
+    translate: 19% -15%;
   }
 }
-
+@keyframes pony-shine {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
 /* Keep both rows reachable on short displays even when the Tobii status is long. */
 @media (max-height: 40rem) {
   .pony-room .game-hud:has(.self-gaze-edge) {
