@@ -22,6 +22,9 @@
 
 | Игра | ID | Документ | Status | Stability | Group |
 |---|---|---|---|---|---|
+| Танцы пони | `pony-dance` | [pony-dance.md](pony-dance.md) | `therapy-ready` | `publish` | `ready` |
+| Чистим зубы | `brush-teeth` | [brush-teeth.md](brush-teeth.md) | `therapy-ready` | `publish` | `ready` |
+| Покорми пони | `feed-pony` | [feed-pony.md](feed-pony.md) | `therapy-ready` | `publish` | `ready` |
 | Аквариум | `aquarium` | [aquarium.md](aquarium.md) | `polished` | `publish` | `ready` |
 | Шарики | `balloons` | [balloons.md](balloons.md) | `polished` | `publish` | `ready` |
 | Колокольчики | `bells` | [bells.md](bells.md) | `polished` | `publish` | `ready` |

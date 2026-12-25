@@ -13501,5 +13501,47 @@
     "text": "Пришли гости!",
     "voice": "jane",
     "path": "/audio/tts/pony-housekeeper/done-door.mp3"
+  },
+  {
+    "id": "pony-dance.prompt",
+    "game": "pony-dance",
+    "text": "Выбери движение для пони.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-dance/prompt.mp3"
+  },
+  {
+    "id": "brush-teeth.prompt",
+    "game": "brush-teeth",
+    "text": "Почисти зубы пони.",
+    "voice": "jane",
+    "path": "/audio/tts/brush-teeth/prompt.mp3"
+  },
+  {
+    "id": "feed-pony.prompt",
+    "game": "feed-pony",
+    "text": "Выбери угощение для пони.",
+    "voice": "jane",
+    "path": "/audio/tts/feed-pony/prompt.mp3"
+  },
+  {
+    "id": "pony-dance.rules",
+    "game": "pony-dance",
+    "text": "Выбери движение для пони. Посмотри на прыжок, кружение или поклон, и пони станцует под музыку.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-dance/rules.mp3"
+  },
+  {
+    "id": "brush-teeth.rules",
+    "game": "brush-teeth",
+    "text": "Почисти зубы пони. Посмотри на грязный зуб, и щётка его почистит. Почисти все шесть зубов.",
+    "voice": "jane",
+    "path": "/audio/tts/brush-teeth/rules.mp3"
+  },
+  {
+    "id": "feed-pony.rules",
+    "game": "feed-pony",
+    "text": "Выбери угощение для пони. Посмотри на угощение. Когда пони съест оба угощения, появятся новые.",
+    "voice": "jane",
+    "path": "/audio/tts/feed-pony/rules.mp3"
   }
 ]
