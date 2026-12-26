@@ -138,6 +138,7 @@ function preload(index: number) {
   for (const r of rooms.slice(index, index + 2)) {
     new Image().src = gameArtSrc(r.background);
     for (const c of r.chores) {
+      new Image().src = gameArtSrc(`pony-housekeeper/pony-${c.pose}`);
       new Image().src = gameArtSrc(choreTodo(c.id));
       new Image().src = gameArtSrc(choreDone(c.id));
     }
@@ -180,8 +181,6 @@ function restart() {
 onMounted(() => {
   voice.warm();
   preload(0);
-  for (const pose of ["wash", "water", "kettle", "sweep", "wipe", "basket", "tray"])
-    new Image().src = gameArtSrc(`pony-housekeeper/pony-${pose}`);
   for (const guest of guests) new Image().src = gameArtSrc(guest);
 });
 

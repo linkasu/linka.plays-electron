@@ -5,7 +5,23 @@
 // A day in the pony's house: kitchen → bedroom → bathroom → hall → garden → evening, three
 // chores per room. When a room is done the next one opens; in the evening guests come.
 
-export type PonyPose = "stand" | "wash" | "water" | "kettle" | "sweep" | "wipe" | "basket" | "tray";
+export type PonyPose =
+  | "stand"
+  | "wash"
+  | "water"
+  | "kettle"
+  | "sweep"
+  | "wipe"
+  | "tray"
+  | "boots"
+  | "trash"
+  | "toys"
+  | "bed"
+  | "laundry"
+  | "line"
+  | "apples"
+  | "kitten"
+  | "reach";
 export type ChoreState = "todo" | "doing" | "done";
 
 export type Chore = {
@@ -96,31 +112,31 @@ export const rooms: Room[] = [
   kitchen,
   // Places measured on the room pictures (fractions of the 16:9 scene).
   room("bedroom", "Спальня", 0.78, [
-    chore("bed", "wipe", 0.18, 0.95, 0.3, 0.42, "left"),
-    chore("toys", "basket", 0.5, 0.93, 0.2, 0.33, "right"),
+    chore("bed", "bed", 0.18, 0.95, 0.3, 0.42, "left"),
+    chore("toys", "toys", 0.5, 0.93, 0.2, 0.33, "right"),
     chore("shelf", "wipe", 0.85, 0.55, 0.22, 0.68, "right"),
   ]),
   room("bathroom", "Ванная", 0.76, [
-    chore("laundry", "wash", 0.15, 0.95, 0.22, 0.34, "left"),
-    chore("line", "basket", 0.47, 0.95, 0.28, 0.67, "left"),
+    chore("laundry", "laundry", 0.15, 0.95, 0.22, 0.34, "left"),
+    chore("line", "line", 0.47, 0.95, 0.28, 0.67, "left"),
     // Above the sink of the background.
     chore("mirror", "wipe", 0.835, 0.43, 0.15, 0.68, "right"),
   ]),
   room("hall", "Прихожая", 0.86, [
-    chore("trash", "basket", 0.17, 0.95, 0.17, 0.35, "left"),
+    chore("trash", "trash", 0.17, 0.95, 0.17, 0.35, "left"),
     chore("floor", "sweep", 0.42, 0.97, 0.22, 0.27, "right"),
-    chore("boots", "wash", 0.68, 0.96, 0.17, 0.85, "left"),
+    chore("boots", "boots", 0.68, 0.96, 0.17, 0.85, "left"),
   ]),
   room("garden", "Сад", 0.63, [
     chore("flowers", "water", 0.15, 0.95, 0.24, 0.34, "left"),
-    chore("apples", "basket", 0.47, 0.95, 0.18, 0.33, "right"),
-    chore("kitten", "tray", 0.8, 0.95, 0.19, 0.64, "right"),
+    chore("apples", "apples", 0.47, 0.95, 0.18, 0.33, "right"),
+    chore("kitten", "kitten", 0.8, 0.95, 0.19, 0.64, "right"),
   ]),
   room("evening", "Вечер в гостиной", 0.645, [
     chore("table", "tray", 0.18, 0.95, 0.28, 0.38, "left"),
-    chore("lamp", "stand", 0.5, 0.92, 0.2, 0.33, "right"),
+    chore("lamp", "reach", 0.5, 0.92, 0.2, 0.33, "right"),
     // Stands where the background door was erased.
-    chore("door", "stand", 0.84, 0.8, 0.3, 0.66, "right"),
+    chore("door", "reach", 0.84, 0.8, 0.3, 0.66, "right"),
   ]),
 ];
 
