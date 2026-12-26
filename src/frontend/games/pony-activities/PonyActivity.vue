@@ -49,7 +49,7 @@ const actor = computed(() => (pose.value ? art(pose.value) : idle));
 
 onMounted(() => {
   const preload = brush
-    ? ["brush", "clean", "sparkle"]
+    ? ["brush", "dirty", "sparkle"]
     : dance
       ? []
       : ["eat", "happy", "hay", "bread", "sugar", "cookie"];
@@ -150,10 +150,13 @@ onUnmounted(() => {
         >
           <template #default>
             <template v-if="brush">
-              <img
-                class="tooth"
-                :src="art(done.includes(id) ? 'clean' : 'dirty')"
-                :alt="'Зуб ' + (index + 1)"
+              <span
+                :aria-label="'Зуб ' + (index + 1)"
+                role="img"
+                :class="{ tooth: !done.includes(id) }"
+                :style="{
+                  backgroundImage: !done.includes(id) ? 'url(' + art('dirty') + ')' : undefined,
+                }"
               />
               <img v-if="active === id" class="brush" :src="art('brush')" alt="" />
               <img v-if="done.includes(id)" class="shine" :src="art('sparkle')" alt="" />

@@ -142,19 +142,28 @@
   &.feed-pony .working:last-child .treat {
     --travel: calc(-37cqw + min(12cqw, 21cqh));
   }
+  /* Original 1774 × 887 illustration. Centre the camera on the smile at (989, 358). */
+  &.brush-teeth .backdrop {
+    width: 100%;
+    height: auto;
+    top: 50%;
+    left: 50%;
+    translate: -55.75% -40.36%;
+    transform-origin: 55.75% 40.36%;
+    scale: 15.9;
+  }
   @media (prefers-reduced-motion: no-preference) {
-    &.brush-teeth .playfield {
-      animation: pony-closeup 0.45s ease-out;
+    &.brush-teeth .backdrop {
+      animation: pony-closeup 2s both;
+    }
+    &.brush-teeth .choices {
+      animation: pony-reveal 0.15s 2s both;
     }
   }
-  &.brush-teeth .backdrop {
-    width: 162%;
-    height: 126%;
-    left: -31%;
-    top: -26%;
-  }
   &.brush-teeth .choices {
-    inset: 64% 2.5% 4%;
+    inset: 50% 2.5% auto;
+    translate: 0 -50%;
+    height: max(14.5cqw, 12rem);
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: clamp(1.5rem, 2cqw, 2.25rem);
@@ -168,16 +177,50 @@
     min-height: 0;
     min-width: 0;
   }
+  /* Show only the stain from dirty.webp over the original enamel. */
   .tooth {
     position: absolute;
-    top: 0;
-    width: 100%;
-    height: 88%;
-    object-fit: fill;
+    width: 76%;
+    aspect-ratio: 1;
+    background-size: 275% 235%;
+    background-position: 86% 22%;
+    clip-path: polygon(
+      3% 55%,
+      10% 42%,
+      22% 35%,
+      40% 32%,
+      53% 24%,
+      65% 8%,
+      73% 5%,
+      83% 9%,
+      94% 24%,
+      97% 40%,
+      90% 57%,
+      88% 81%,
+      80% 92%,
+      69% 96%,
+      60% 93%,
+      48% 79%,
+      38% 75%,
+      18% 76%,
+      8% 69%
+    );
   }
-  /* Follow the smile without shrinking the outer gaze targets. */
+  &.brush-teeth .choice:is(:first-child, :last-child) {
+    top: -5.5cqw;
+  }
+  &.brush-teeth .choice:is(:nth-child(3), :nth-child(4)) {
+    top: 4.4cqw;
+  }
   .choice:is(:first-child, :last-child) .tooth {
-    height: 67%;
+    width: 54%;
+    translate: 25% 0;
+  }
+  .choice:last-child .tooth {
+    translate: -42% 0;
+  }
+  .choice:is(:nth-child(2), :nth-child(5)) .tooth {
+    translate: 0 4%;
   }
   .choice:nth-child(even) .tooth {
     scale: -1 1;
@@ -194,7 +237,8 @@
   }
   .brush {
     position: absolute;
-    top: 5%;
+    top: 50%;
+    margin-top: -35%;
     left: 1%;
     width: 134%;
     rotate: -15deg;
@@ -206,10 +250,26 @@
     right: 1%;
     rotate: 15deg;
   }
+  .choice:first-child .brush {
+    left: 21%;
+  }
+  .choice:last-child .brush {
+    right: 30%;
+  }
+  .choice:last-child .shine {
+    right: 40%;
+  }
 }
 @keyframes pony-closeup {
+  0%,
+  62% {
+    scale: 2.4;
+    translate: -53% -27%;
+  }
+}
+@keyframes pony-reveal {
   from {
-    scale: 0.96;
+    visibility: hidden;
     opacity: 0;
   }
 }
