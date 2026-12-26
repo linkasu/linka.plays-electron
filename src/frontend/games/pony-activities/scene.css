@@ -1,0 +1,319 @@
+.pony-room {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  background: #fff6e3;
+  .playfield {
+    position: absolute;
+    inset: var(--game-hud-clearance, 10.5rem) 0 0;
+    overflow: hidden;
+    container-type: size;
+  }
+  .frozen * {
+    animation-play-state: paused !important;
+  }
+  img {
+    pointer-events: none;
+    user-select: none;
+    object-fit: contain;
+  }
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+  .actor {
+    position: absolute;
+    width: min(43cqw, 76cqh);
+    height: 74%;
+    bottom: 12%;
+    left: 50%;
+    translate: -50% 0;
+  }
+  .actor img {
+    width: 100%;
+    height: 100%;
+    object-position: center bottom;
+    filter: drop-shadow(0 0.8cqmin 0.5cqmin #56220633);
+  }
+  .actor.jump {
+    animation: pony-jump 1.8s ease-in-out;
+  }
+  .actor.bow {
+    animation: pony-bow 1.8s ease-in-out;
+  }
+  .actor.spin {
+    animation: pony-spin 1.8s ease-in-out;
+  }
+  &.feed-pony .actor {
+    left: 49%;
+    width: min(40cqw, 76cqh);
+    bottom: 14%;
+  }
+  .actor.eat {
+    animation: pony-chew 0.32s ease-in-out 2;
+  }
+  .actor.happy {
+    animation: pony-cheer 0.6s ease-in-out;
+  }
+  .trough {
+    position: absolute;
+    left: 60%;
+    bottom: 3%;
+    width: min(25cqw, 49cqh);
+    translate: -50% 0;
+  }
+  .choices {
+    position: absolute;
+    inset: 0;
+  }
+  .choice {
+    position: absolute;
+    width: min(24cqw, 42cqh);
+    height: min(24cqw, 42cqh);
+    top: 50%;
+    transform: translateY(-50%);
+    left: 3%;
+  }
+  .choice:last-child {
+    left: auto;
+    right: 3%;
+  }
+  .choice.jump {
+    top: 26%;
+  }
+  .choice.bow {
+    top: 74%;
+  }
+  .choice .dwell-button {
+    padding: 0 !important;
+    align-items: center;
+    box-shadow: none;
+    background: transparent !important;
+    overflow: visible;
+  }
+  .choice .v-card--disabled > * {
+    opacity: 1;
+  }
+  .choice .dwell-button--active {
+    box-shadow: 0 0 0 0.45rem #34e7ec;
+  }
+  .choice .dwell-progress {
+    background: #52335b;
+  }
+  .choice .dwell-progress::after {
+    background: #25e6e2;
+  }
+  .movement,
+  .treat {
+    width: 100%;
+    height: 100%;
+    padding: 2cqmin;
+    border-radius: 1.6rem;
+    background: #fff9e9;
+    border: 0.75cqmin solid #ffbd51;
+    box-shadow: 0 0.8cqmin #963d23;
+  }
+  .working .movement {
+    background: #ffe488;
+  }
+  .treat {
+    border-radius: 50%;
+    background: #fffaf0;
+    border-color: #fff;
+    box-shadow: 0 1cqmin #54804780;
+  }
+  .treat img {
+    width: 100%;
+    height: 100%;
+  }
+  &.feed-pony .choice {
+    top: 63%;
+  }
+  &.feed-pony .used {
+    visibility: hidden;
+  }
+  &.feed-pony .working .treat {
+    animation: pony-food 1.1s both;
+    --travel: calc(57cqw - min(12cqw, 21cqh));
+  }
+  &.feed-pony .working:last-child .treat {
+    --travel: calc(-37cqw + min(12cqw, 21cqh));
+  }
+  /* Keep the artwork and hit areas in the same fixed frame. */
+  &.brush-teeth :is(.backdrop, .plaque, .choices) {
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: max(100cqw, 200cqh);
+    height: 100cqh;
+  }
+  &.brush-teeth .choice {
+    inset: auto;
+    transform: translate(-50%, -50%);
+    width: 4.1%;
+    height: 20%;
+    min-height: 0;
+    min-width: 0;
+    &:nth-child(1) {
+      left: 47%;
+      top: 72%;
+    }
+    &:nth-child(2) {
+      left: 51.4%;
+      top: 75.5%;
+    }
+    &:nth-child(3) {
+      left: 56.7%;
+      top: 77%;
+    }
+    &:nth-child(4) {
+      left: 62.3%;
+      top: 77%;
+    }
+    &:nth-child(5) {
+      left: 67.4%;
+      top: 74%;
+    }
+    &:nth-child(6) {
+      left: 71.6%;
+      top: 69.5%;
+    }
+  }
+  .plaque {
+    position: absolute;
+    pointer-events: none;
+  }
+  .choice.working {
+    z-index: 2;
+  }
+  .shine {
+    position: absolute;
+    right: 3%;
+    top: 0;
+    width: 33%;
+    animation: pony-shine 0.55s ease-out;
+  }
+  .brush {
+    position: absolute;
+    top: 50%;
+    margin-top: -61%;
+    left: 1%;
+    width: 245%;
+    rotate: -15deg;
+    animation: pony-scrub 0.3s ease-in-out infinite alternate;
+  }
+  .choice:nth-child(n + 4) .brush {
+    scale: -1 1;
+    left: auto;
+    right: 1%;
+    rotate: 15deg;
+  }
+}
+@keyframes pony-jump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40%,
+  56% {
+    transform: translateY(-15%);
+  }
+}
+@keyframes pony-bow {
+  0%,
+  100% {
+    transform: translateY(-5%);
+  }
+  45%,
+  70% {
+    transform: translateY(3%);
+  }
+}
+@keyframes pony-spin {
+  0%,
+  100% {
+    translate: -50% 0;
+  }
+  25% {
+    translate: -41% -4%;
+    scale: 1;
+    animation-timing-function: step-end;
+  }
+  26% {
+    translate: -41% -4%;
+    scale: -1 1;
+  }
+  50% {
+    translate: -50% -9%;
+    scale: -1 1;
+  }
+  75% {
+    translate: -59% -4%;
+    scale: -1 1;
+    animation-timing-function: step-end;
+  }
+  76% {
+    translate: -59% -4%;
+    scale: 1;
+  }
+}
+@keyframes pony-chew {
+  50% {
+    transform: translateY(2%);
+  }
+}
+@keyframes pony-cheer {
+  50% {
+    transform: translateY(-6%);
+  }
+}
+@keyframes pony-food {
+  0% {
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(var(--travel), 9cqh) scale(0.43);
+  }
+  74%,
+  100% {
+    transform: translate(var(--travel), 6cqh) scale(0);
+  }
+}
+@keyframes pony-scrub {
+  from {
+    translate: -17% 12%;
+  }
+  to {
+    translate: 19% -15%;
+  }
+}
+@keyframes pony-shine {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+/* Keep targets reachable on short displays even when the Tobii status is long. */
+@media (max-height: 40rem) {
+  .pony-room .game-hud:has(.self-gaze-edge) {
+    padding-block: 0.4rem !important;
+  }
+  .pony-room .self-gaze-action .dwell-button {
+    padding-block: 0.25rem !important;
+  }
+  .pony-room .self-gaze-action .v-icon {
+    display: none;
+  }
+  .pony-room .game-hud:has(.self-gaze-edge) .v-chip {
+    max-inline-size: 17rem;
+    white-space: normal;
+    height: auto;
+    padding-block: 0.3rem;
+  }
+}

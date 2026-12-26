@@ -15,7 +15,7 @@ describe("game registry", () => {
   });
 
   it("shows unreleased games only in test builds from develop", () => {
-    for (const id of ["comb-pony", "pony-housekeeper"]) {
+    for (const id of ["pony-dance", "brush-teeth", "feed-pony", "comb-pony", "pony-housekeeper"]) {
       const game = findGame(id)!;
       expect(game.tags).toContain("unreleased");
       expect(isInMenu(game, false)).toBe(false);
