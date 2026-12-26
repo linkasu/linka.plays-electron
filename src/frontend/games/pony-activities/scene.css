@@ -142,6 +142,17 @@
   &.feed-pony .working:last-child .treat {
     --travel: calc(-37cqw + min(12cqw, 21cqh));
   }
+  @media (prefers-reduced-motion: no-preference) {
+    &.brush-teeth .playfield {
+      animation: pony-closeup 0.45s ease-out;
+    }
+  }
+  &.brush-teeth .backdrop {
+    width: 162%;
+    height: 126%;
+    left: -31%;
+    top: -26%;
+  }
   &.brush-teeth .choices {
     inset: 64% 2.5% 4%;
     display: grid;
@@ -159,9 +170,14 @@
   }
   .tooth {
     position: absolute;
+    top: 0;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    height: 88%;
+    object-fit: fill;
+  }
+  /* Follow the smile without shrinking the outer gaze targets. */
+  .choice:is(:first-child, :last-child) .tooth {
+    height: 67%;
   }
   .choice:nth-child(even) .tooth {
     scale: -1 1;
@@ -178,7 +194,7 @@
   }
   .brush {
     position: absolute;
-    top: 18%;
+    top: 5%;
     left: 1%;
     width: 134%;
     rotate: -15deg;
@@ -189,6 +205,12 @@
     left: auto;
     right: 1%;
     rotate: 15deg;
+  }
+}
+@keyframes pony-closeup {
+  from {
+    scale: 0.96;
+    opacity: 0;
   }
 }
 @keyframes pony-jump {
