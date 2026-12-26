@@ -143,13 +143,10 @@
     --travel: calc(-37cqw + min(12cqw, 21cqh));
   }
   &.brush-teeth .choices {
-    inset: 26% auto 4% 50%;
-    transform: translateX(-50%);
-    width: min(87cqw, 146cqh);
+    inset: 64% 2.5% 4%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 6cqh 7cqh;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(1.5rem, 2cqw, 2.25rem);
   }
   &.brush-teeth .choice {
     position: relative;
@@ -164,7 +161,7 @@
     position: absolute;
     width: 100%;
     height: 100%;
-    object-fit: fill;
+    object-fit: contain;
   }
   .choice:nth-child(even) .tooth {
     scale: -1 1;
@@ -187,21 +184,11 @@
     rotate: -15deg;
     animation: pony-scrub 0.3s ease-in-out infinite alternate;
   }
-  .choice:nth-child(3n) .brush {
+  .choice:nth-child(n + 4) .brush {
     scale: -1 1;
     left: auto;
     right: 1%;
     rotate: 15deg;
-  }
-  @container (max-height: 37rem) {
-    &.brush-teeth .backdrop {
-      height: 118%;
-      top: -17%;
-    }
-    &.brush-teeth .choices {
-      inset-block: 13% 5%;
-      width: min(89cqw, 157cqh);
-    }
   }
 }
 @keyframes pony-jump {
@@ -292,7 +279,7 @@
     scale: 1;
   }
 }
-/* Keep both rows reachable on short displays even when the Tobii status is long. */
+/* Keep targets reachable on short displays even when the Tobii status is long. */
 @media (max-height: 40rem) {
   .pony-room .game-hud:has(.self-gaze-edge) {
     padding-block: 0.4rem !important;

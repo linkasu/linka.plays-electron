@@ -1,14 +1,7 @@
 export type Activity = "pony-dance" | "brush-teeth" | "feed-pony";
 
 export const moves = ["jump", "bow", "spin"];
-export const teeth = [
-  "top-left",
-  "top-middle",
-  "top-right",
-  "bottom-left",
-  "bottom-middle",
-  "bottom-right",
-];
+export const teeth = ["tooth-1", "tooth-2", "tooth-3", "tooth-4", "tooth-5", "tooth-6"];
 export const pairs = [
   ["apple", "carrot"],
   ["hay", "bread"],
