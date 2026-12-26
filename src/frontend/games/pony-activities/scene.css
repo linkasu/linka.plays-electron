@@ -143,7 +143,7 @@
     --travel: calc(-37cqw + min(12cqw, 21cqh));
   }
   /* Keep the artwork and hit areas in the same fixed frame. */
-  &.brush-teeth :is(.backdrop, .choices) {
+  &.brush-teeth :is(.backdrop, .plaque, .choices) {
     inset: 50% auto auto 50%;
     translate: -50% -50%;
     width: max(100cqw, 200cqh);
@@ -181,37 +181,9 @@
       top: 69.5%;
     }
   }
-  /* Show only the stain from dirty.webp over the original enamel. */
-  .tooth {
+  .plaque {
     position: absolute;
-    width: 76%;
-    aspect-ratio: 1;
-    background-size: 275% 235%;
-    background-position: 86% 22%;
-    clip-path: polygon(
-      3% 55%,
-      10% 42%,
-      22% 35%,
-      40% 32%,
-      53% 24%,
-      65% 8%,
-      73% 5%,
-      83% 9%,
-      94% 24%,
-      97% 40%,
-      90% 57%,
-      88% 81%,
-      80% 92%,
-      69% 96%,
-      60% 93%,
-      48% 79%,
-      38% 75%,
-      18% 76%,
-      8% 69%
-    );
-  }
-  .choice:nth-child(even) .tooth {
-    scale: -1 1;
+    pointer-events: none;
   }
   .choice.working {
     z-index: 2;

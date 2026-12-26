@@ -42,6 +42,8 @@ const running = computed(() => session.status === "running");
 const band = dance ? createPonyBand(ponyStyles[0]) : undefined;
 const foley = createFoley();
 const art = (name: string) => resolvePublicAssetUrl("images/pony-activities/" + name + ".webp");
+// Tooth boundaries on the 1774 × 887 illustration, from left to right.
+const edges = [780, 866, 954, 1058, 1154, 1237, 1320];
 const backdrop = art(dance ? "stage" : brush ? "smile" : "meadow");
 const idle = gameArtSrc(dance ? "comb-pony/pony-6" : "comb-pony/pony-3");
 const pose = ref("");
@@ -49,7 +51,7 @@ const actor = computed(() => (pose.value ? art(pose.value) : idle));
 
 onMounted(() => {
   const preload = brush
-    ? ["brush", "dirty", "sparkle"]
+    ? ["brush", "sparkle"]
     : dance
       ? []
       : ["eat", "happy", "hay", "bread", "sugar", "cookie"];
@@ -131,6 +133,25 @@ onUnmounted(() => {
     />
     <div class="playfield" :class="{ frozen: !running }">
       <img class="backdrop" :src="backdrop" alt="" />
+      <svg
+        v-if="brush"
+        class="plaque"
+        viewBox="0 0 1774 887"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <svg
+          v-for="(id, i) in items"
+          :key="id"
+          v-show="!done.includes(id)"
+          :x="edges[i]"
+          :width="edges[i + 1] - edges[i]"
+          height="887"
+          overflow="hidden"
+        >
+          <image :href="art('plaque')" :x="780 - edges[i]" y="544" width="540" height="210" />
+        </svg>
+      </svg>
       <div v-if="!brush" class="actor" :class="pose" aria-hidden="true">
         <img :src="actor" alt="" />
       </div>
@@ -150,14 +171,7 @@ onUnmounted(() => {
         >
           <template #default>
             <template v-if="brush">
-              <span
-                :aria-label="'Зуб ' + (index + 1)"
-                role="img"
-                :class="{ tooth: !done.includes(id) }"
-                :style="{
-                  backgroundImage: !done.includes(id) ? 'url(' + art('dirty') + ')' : undefined,
-                }"
-              />
+              <span :aria-label="'Зуб ' + (index + 1)" role="img" />
               <img v-if="active === id" class="brush" :src="art('brush')" alt="" />
               <img v-if="done.includes(id)" class="shine" :src="art('sparkle')" alt="" />
             </template>
