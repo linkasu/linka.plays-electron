@@ -44,6 +44,32 @@ describe("pony housekeeper", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it("uses the matching prop for each chore", () => {
+    const poses = Object.fromEntries(
+      rooms.flatMap((room) => room.chores.map((c) => [c.id, c.pose])),
+    );
+    expect(poses).toEqual({
+      dishes: "wash",
+      flower: "water",
+      kettle: "kettle",
+      bed: "bed",
+      toys: "toys",
+      shelf: "wipe",
+      laundry: "laundry",
+      line: "line",
+      mirror: "wipe",
+      trash: "trash",
+      floor: "sweep",
+      boots: "boots",
+      flowers: "water",
+      apples: "apples",
+      kitten: "kitten",
+      table: "tray",
+      lamp: "reach",
+      door: "reach",
+    });
+  });
+
   it("keeps chores apart and inside the scene, each with its voiced phrase", () => {
     const voiced = new Set(ttsAssets.map((asset) => asset.id));
     for (const room of rooms) {
