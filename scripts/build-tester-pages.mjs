@@ -176,7 +176,7 @@ function renderIndex(games) {
   }
   .new-games {
     background: #e4eee7;
-    border: 2px solid var(--green);
+    border: 0.125rem solid var(--green);
     border-radius: 1rem;
     margin: 0 0 2.5rem;
     padding: 1.25rem;
@@ -193,7 +193,7 @@ function renderIndex(games) {
     padding: 1rem 1.25rem;
     text-decoration: none;
   }
-  .badge { background: var(--green); border-radius: 999px; color: white; font-size: 0.72rem; padding: 0.1rem 0.5rem; }
+  .badge { background: var(--green); border-radius: 1rem; color: white; font-size: 0.72rem; padding: 0.1rem 0.5rem; }
   .category { margin-bottom: 2.25rem; }
   .category h2 { align-items: baseline; display: flex; font-size: 1.15rem; gap: 0.6rem; margin: 0 0 0.75rem; }
   .count { color: var(--ink-soft); font-size: 0.85rem; font-weight: 400; }
