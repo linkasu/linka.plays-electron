@@ -33,6 +33,10 @@ const outputDir = path.join(projectRoot, "dist");
 // Соотношение сторон окна Electron по умолчанию: main.ts, 1280 x 800.
 const defaultRatio = "16:10";
 
+// Только в тестовой сборке (develop и PR в неё) невыпущенные игры выделены на
+// tests.html. Та же переменная показывает их в меню, см. docs/release-flow.md.
+const highlightUnreleased = process.env.VITE_SHOW_UNRELEASED_GAMES === "true";
+
 const categoryTitles = {
   "gaze-basics": "Основы взгляда",
   "visual-search": "Поиск и внимание",
@@ -68,6 +72,7 @@ async function readRegistryGames() {
       category: match[4],
       status: match[5],
       minTargetSizePx: Number(match[6]),
+      isNew: highlightUnreleased && /\btags:\s*\[[^\]]*"unreleased"/.test(match[0]),
     }))
     .filter((game) => game.route.startsWith("/games/"));
 }
@@ -93,6 +98,22 @@ const sharedStyle = `
   a { color: var(--accent); }
 `;
 
+function renderNewGames(games) {
+  const list = games.filter((game) => game.isNew);
+  if (list.length === 0) return "";
+  const cards = list
+    .map(
+      (game) => `
+        <li><a href="play.html#${escapeHtml(game.route)}">${escapeHtml(game.title)}</a></li>`,
+    )
+    .join("");
+  return `
+  <section class="new-games">
+    <h2>Новые игры <span class="count">${list.length}</span></h2>
+    <ul>${cards}</ul>
+  </section>`;
+}
+
 function renderIndex(games) {
   const byCategory = new Map(categoryOrder.map((category) => [category, []]));
   for (const game of games) {
@@ -107,7 +128,9 @@ function renderIndex(games) {
         .map(
           (game) => `
         <li class="game">
-          <a class="game-open" href="play.html#${escapeHtml(game.route)}">${escapeHtml(game.title)}</a>
+          <a class="game-open" href="play.html#${escapeHtml(game.route)}">${escapeHtml(game.title)}${
+            game.isNew ? ' <span class="badge">новая</span>' : ""
+          }</a>
           <span class="game-meta">${escapeHtml(game.id)} · цель от ${game.minTargetSizePx}px${
             game.status === "polished" ? " · отшлифована" : ""
           }</span>
@@ -151,6 +174,26 @@ function renderIndex(games) {
     padding: 0.45rem 1rem;
     text-decoration: none;
   }
+  .new-games {
+    background: #e4eee7;
+    border: 0.125rem solid var(--green);
+    border-radius: 1rem;
+    margin: 0 0 2.5rem;
+    padding: 1.25rem;
+  }
+  .new-games h2 { font-size: 1.4rem; margin: 0 0 0.9rem; }
+  .new-games ul { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); list-style: none; margin: 0; padding: 0; }
+  .new-games a {
+    background: var(--green);
+    border-radius: 0.75rem;
+    color: white;
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+  }
+  .badge { background: var(--green); border-radius: 1rem; color: white; font-size: 0.72rem; padding: 0.1rem 0.5rem; }
   .category { margin-bottom: 2.25rem; }
   .category h2 { align-items: baseline; display: flex; font-size: 1.15rem; gap: 0.6rem; margin: 0 0 0.75rem; }
   .count { color: var(--ink-soft); font-size: 0.85rem; font-weight: 400; }
@@ -172,6 +215,7 @@ function renderIndex(games) {
 <div class="wrap">
   <h1>LINKa plays — что можно посмотреть</h1>
   <p class="lede">${games.length} игр. Ссылка открывает игру сразу, без сборки и без айтрекера — управление мышью.</p>
+  ${renderNewGames(games)}
 
   <div class="note">
     <b>Чего в браузере нет</b>
