@@ -13543,5 +13543,579 @@
     "text": "Выбери угощение для пони. Посмотри на угощение. Когда пони съест оба угощения, появятся новые.",
     "voice": "jane",
     "path": "/audio/tts/feed-pony/rules.mp3"
+  },
+  {
+    "id": "column-math.prompt",
+    "game": "column-math",
+    "text": "Выбери примеры.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/prompt.mp3"
+  },
+  {
+    "id": "column-math.rules",
+    "game": "column-math",
+    "text": "Решай пример в столбик. Сначала единицы, потом десятки. Одно яблоко — единица, ящик — десяток. Посмотри на нужное число.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/rules.mp3"
+  },
+  {
+    "id": "column-math.tens",
+    "game": "column-math",
+    "text": "Теперь десятки.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/tens.mp3"
+  },
+  {
+    "id": "column-math.borrow",
+    "game": "column-math",
+    "text": "Яблок не хватает. Открываем ящик.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/borrow.mp3"
+  },
+  {
+    "id": "column-math.mistake",
+    "game": "column-math",
+    "text": "Попробуй ещё раз.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/mistake.mp3"
+  },
+  {
+    "id": "column-math.add-3-4",
+    "game": "column-math",
+    "text": "Сложи три и четыре.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-3-4.mp3"
+  },
+  {
+    "id": "column-math.add-2-1",
+    "game": "column-math",
+    "text": "Сложи два и один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-2-1.mp3"
+  },
+  {
+    "id": "column-math.result-37",
+    "game": "column-math",
+    "text": "Получилось тридцать семь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-37.mp3"
+  },
+  {
+    "id": "column-math.add-1-5",
+    "game": "column-math",
+    "text": "Сложи один и пять.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-1-5.mp3"
+  },
+  {
+    "id": "column-math.add-3-2",
+    "game": "column-math",
+    "text": "Сложи три и два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-3-2.mp3"
+  },
+  {
+    "id": "column-math.result-56",
+    "game": "column-math",
+    "text": "Получилось пятьдесят шесть.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-56.mp3"
+  },
+  {
+    "id": "column-math.add-2-6",
+    "game": "column-math",
+    "text": "Сложи два и шесть.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-2-6.mp3"
+  },
+  {
+    "id": "column-math.add-4-1",
+    "game": "column-math",
+    "text": "Сложи четыре и один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-4-1.mp3"
+  },
+  {
+    "id": "column-math.result-58",
+    "game": "column-math",
+    "text": "Получилось пятьдесят восемь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-58.mp3"
+  },
+  {
+    "id": "column-math.add-4-3",
+    "game": "column-math",
+    "text": "Сложи четыре и три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-4-3.mp3"
+  },
+  {
+    "id": "column-math.add-5-2",
+    "game": "column-math",
+    "text": "Сложи пять и два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-5-2.mp3"
+  },
+  {
+    "id": "column-math.result-77",
+    "game": "column-math",
+    "text": "Получилось семьдесят семь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-77.mp3"
+  },
+  {
+    "id": "column-math.add-2-5",
+    "game": "column-math",
+    "text": "Сложи два и пять.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-2-5.mp3"
+  },
+  {
+    "id": "column-math.add-1-3",
+    "game": "column-math",
+    "text": "Сложи один и три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-1-3.mp3"
+  },
+  {
+    "id": "column-math.result-47",
+    "game": "column-math",
+    "text": "Получилось сорок семь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-47.mp3"
+  },
+  {
+    "id": "column-math.add-1-7",
+    "game": "column-math",
+    "text": "Сложи один и семь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-1-7.mp3"
+  },
+  {
+    "id": "column-math.add-6-2",
+    "game": "column-math",
+    "text": "Сложи шесть и два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-6-2.mp3"
+  },
+  {
+    "id": "column-math.result-88",
+    "game": "column-math",
+    "text": "Получилось восемьдесят восемь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-88.mp3"
+  },
+  {
+    "id": "column-math.result-67",
+    "game": "column-math",
+    "text": "Получилось шестьдесят семь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-67.mp3"
+  },
+  {
+    "id": "column-math.add-7-5",
+    "game": "column-math",
+    "text": "Сложи семь и пять.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-7-5.mp3"
+  },
+  {
+    "id": "column-math.add-2-1-carry",
+    "game": "column-math",
+    "text": "Сложи два, один и ещё один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-2-1-carry.mp3"
+  },
+  {
+    "id": "column-math.carry-2",
+    "game": "column-math",
+    "text": "Два пишем, один десяток переносим.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/carry-2.mp3"
+  },
+  {
+    "id": "column-math.result-42",
+    "game": "column-math",
+    "text": "Получилось сорок два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-42.mp3"
+  },
+  {
+    "id": "column-math.add-8-4",
+    "game": "column-math",
+    "text": "Сложи восемь и четыре.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-8-4.mp3"
+  },
+  {
+    "id": "column-math.add-3-2-carry",
+    "game": "column-math",
+    "text": "Сложи три, два и ещё один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-3-2-carry.mp3"
+  },
+  {
+    "id": "column-math.result-62",
+    "game": "column-math",
+    "text": "Получилось шестьдесят два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-62.mp3"
+  },
+  {
+    "id": "column-math.add-9-6",
+    "game": "column-math",
+    "text": "Сложи девять и шесть.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-9-6.mp3"
+  },
+  {
+    "id": "column-math.add-1-3-carry",
+    "game": "column-math",
+    "text": "Сложи один, три и ещё один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-1-3-carry.mp3"
+  },
+  {
+    "id": "column-math.carry-5",
+    "game": "column-math",
+    "text": "Пять пишем, один десяток переносим.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/carry-5.mp3"
+  },
+  {
+    "id": "column-math.result-55",
+    "game": "column-math",
+    "text": "Получилось пятьдесят пять.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-55.mp3"
+  },
+  {
+    "id": "column-math.add-5-8",
+    "game": "column-math",
+    "text": "Сложи пять и восемь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-5-8.mp3"
+  },
+  {
+    "id": "column-math.add-4-2-carry",
+    "game": "column-math",
+    "text": "Сложи четыре, два и ещё один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-4-2-carry.mp3"
+  },
+  {
+    "id": "column-math.carry-3",
+    "game": "column-math",
+    "text": "Три пишем, один десяток переносим.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/carry-3.mp3"
+  },
+  {
+    "id": "column-math.result-73",
+    "game": "column-math",
+    "text": "Получилось семьдесят три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-73.mp3"
+  },
+  {
+    "id": "column-math.add-6-7",
+    "game": "column-math",
+    "text": "Сложи шесть и семь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-6-7.mp3"
+  },
+  {
+    "id": "column-math.add-5-1-carry",
+    "game": "column-math",
+    "text": "Сложи пять, один и ещё один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-5-1-carry.mp3"
+  },
+  {
+    "id": "column-math.add-9-3",
+    "game": "column-math",
+    "text": "Сложи девять и три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-9-3.mp3"
+  },
+  {
+    "id": "column-math.add-2-4-carry",
+    "game": "column-math",
+    "text": "Сложи два, четыре и ещё один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-2-4-carry.mp3"
+  },
+  {
+    "id": "column-math.result-72",
+    "game": "column-math",
+    "text": "Получилось семьдесят два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-72.mp3"
+  },
+  {
+    "id": "column-math.add-4-8",
+    "game": "column-math",
+    "text": "Сложи четыре и восемь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-4-8.mp3"
+  },
+  {
+    "id": "column-math.add-3-3-carry",
+    "game": "column-math",
+    "text": "Сложи три, три и ещё один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-3-3-carry.mp3"
+  },
+  {
+    "id": "column-math.add-8-6",
+    "game": "column-math",
+    "text": "Сложи восемь и шесть.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/add-8-6.mp3"
+  },
+  {
+    "id": "column-math.carry-4",
+    "game": "column-math",
+    "text": "Четыре пишем, один десяток переносим.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/carry-4.mp3"
+  },
+  {
+    "id": "column-math.result-74",
+    "game": "column-math",
+    "text": "Получилось семьдесят четыре.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-74.mp3"
+  },
+  {
+    "id": "column-math.sub-8-5",
+    "game": "column-math",
+    "text": "Из восьми вычти пять.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-8-5.mp3"
+  },
+  {
+    "id": "column-math.sub-3-1",
+    "game": "column-math",
+    "text": "Из трёх вычти один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-3-1.mp3"
+  },
+  {
+    "id": "column-math.result-23",
+    "game": "column-math",
+    "text": "Получилось двадцать три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-23.mp3"
+  },
+  {
+    "id": "column-math.sub-7-3",
+    "game": "column-math",
+    "text": "Из семи вычти три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-7-3.mp3"
+  },
+  {
+    "id": "column-math.sub-4-2",
+    "game": "column-math",
+    "text": "Из четырёх вычти два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-4-2.mp3"
+  },
+  {
+    "id": "column-math.result-24",
+    "game": "column-math",
+    "text": "Получилось двадцать четыре.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-24.mp3"
+  },
+  {
+    "id": "column-math.sub-9-4",
+    "game": "column-math",
+    "text": "Из девяти вычти четыре.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-9-4.mp3"
+  },
+  {
+    "id": "column-math.sub-5-3",
+    "game": "column-math",
+    "text": "Из пяти вычти три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-5-3.mp3"
+  },
+  {
+    "id": "column-math.result-25",
+    "game": "column-math",
+    "text": "Получилось двадцать пять.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-25.mp3"
+  },
+  {
+    "id": "column-math.sub-8-2",
+    "game": "column-math",
+    "text": "Из восьми вычти два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-8-2.mp3"
+  },
+  {
+    "id": "column-math.sub-6-4",
+    "game": "column-math",
+    "text": "Из шести вычти четыре.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-6-4.mp3"
+  },
+  {
+    "id": "column-math.result-26",
+    "game": "column-math",
+    "text": "Получилось двадцать шесть.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-26.mp3"
+  },
+  {
+    "id": "column-math.sub-6-1",
+    "game": "column-math",
+    "text": "Из шести вычти один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-6-1.mp3"
+  },
+  {
+    "id": "column-math.sub-7-5",
+    "game": "column-math",
+    "text": "Из семи вычти пять.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-7-5.mp3"
+  },
+  {
+    "id": "column-math.sub-5-2",
+    "game": "column-math",
+    "text": "Из пяти вычти два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-5-2.mp3"
+  },
+  {
+    "id": "column-math.sub-8-3",
+    "game": "column-math",
+    "text": "Из восьми вычти три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-8-3.mp3"
+  },
+  {
+    "id": "column-math.result-53",
+    "game": "column-math",
+    "text": "Получилось пятьдесят три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-53.mp3"
+  },
+  {
+    "id": "column-math.result-52",
+    "game": "column-math",
+    "text": "Получилось пятьдесят два.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-52.mp3"
+  },
+  {
+    "id": "column-math.sub-7-6",
+    "game": "column-math",
+    "text": "Из семи вычти шесть.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-7-6.mp3"
+  },
+  {
+    "id": "column-math.result-31",
+    "game": "column-math",
+    "text": "Получилось тридцать один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-31.mp3"
+  },
+  {
+    "id": "column-math.sub-12-7",
+    "game": "column-math",
+    "text": "Из двенадцати вычти семь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-12-7.mp3"
+  },
+  {
+    "id": "column-math.sub-13-8",
+    "game": "column-math",
+    "text": "Из тринадцати вычти восемь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-13-8.mp3"
+  },
+  {
+    "id": "column-math.sub-11-5",
+    "game": "column-math",
+    "text": "Из одиннадцати вычти пять.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-11-5.mp3"
+  },
+  {
+    "id": "column-math.sub-14-6",
+    "game": "column-math",
+    "text": "Из четырнадцати вычти шесть.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-14-6.mp3"
+  },
+  {
+    "id": "column-math.result-28",
+    "game": "column-math",
+    "text": "Получилось двадцать восемь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-28.mp3"
+  },
+  {
+    "id": "column-math.sub-15-8",
+    "game": "column-math",
+    "text": "Из пятнадцати вычти восемь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-15-8.mp3"
+  },
+  {
+    "id": "column-math.sub-2-1",
+    "game": "column-math",
+    "text": "Из двух вычти один.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-2-1.mp3"
+  },
+  {
+    "id": "column-math.result-17",
+    "game": "column-math",
+    "text": "Получилось семнадцать.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-17.mp3"
+  },
+  {
+    "id": "column-math.sub-12-4",
+    "game": "column-math",
+    "text": "Из двенадцати вычти четыре.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-12-4.mp3"
+  },
+  {
+    "id": "column-math.sub-10-3",
+    "game": "column-math",
+    "text": "Из десяти вычти три.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-10-3.mp3"
+  },
+  {
+    "id": "column-math.result-27",
+    "game": "column-math",
+    "text": "Получилось двадцать семь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/result-27.mp3"
+  },
+  {
+    "id": "column-math.sub-13-7",
+    "game": "column-math",
+    "text": "Из тринадцати вычти семь.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-13-7.mp3"
+  },
+  {
+    "id": "column-math.sub-8-6",
+    "game": "column-math",
+    "text": "Из восьми вычти шесть.",
+    "voice": "jane",
+    "path": "/audio/tts/column-math/sub-8-6.mp3"
   }
 ]

@@ -903,6 +903,22 @@ export const games: GameInfo[] = [
     defaultDwellMs: 1300,
   },
   {
+    id: "column-math",
+    title: "Примеры в столбик",
+    description: "Сложение и вычитание в столбик: яблоки — единицы, ящики — десятки.",
+    selfDescription: "Реши пример в столбик.",
+    route: "/games/column-math",
+    category: "numeracy",
+    icon: "mdi-calculator-variant-outline",
+    skills: ["math", "counting", "choice"],
+    status: "therapy-ready",
+    stabilityStatus: "publish",
+    tags: ["unreleased"],
+    recommendedSessionSeconds: 180,
+    minTargetSizePx: 190,
+    defaultDwellMs: 1100,
+  },
+  {
     id: "find-digit",
     title: "Найди цифру",
     description:
