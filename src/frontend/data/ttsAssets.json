@@ -13526,7 +13526,7 @@
   {
     "id": "pony-dance.rules",
     "game": "pony-dance",
-    "text": "Выбери движение для пони. Посмотри на прыжок, кружение или поклон, и пони станцует под музыку.",
+    "text": "Выбери, как будет танцевать пони. Одно движение: посмотри на прыжок, кружение или поклон, и пони станцует под музыку. Танец из трёх движений: выбери три движения подряд, и пони станцует их друг за другом.",
     "voice": "jane",
     "path": "/audio/tts/pony-dance/rules.mp3"
   },
@@ -14187,5 +14187,26 @@
     "text": "Я хочу спать.",
     "voice": "jane",
     "path": "/audio/tts/pony-wants/sleep.mp3"
+  },
+  {
+    "id": "pony-dance.mode-choice",
+    "game": "pony-dance",
+    "text": "Выбери, как будет танцевать пони.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-dance/mode-choice.mp3"
+  },
+  {
+    "id": "pony-dance.combo-prompt",
+    "game": "pony-dance",
+    "text": "Выбери три движения, и пони станцует танец.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-dance/combo-prompt.mp3"
+  },
+  {
+    "id": "pony-dance.combo-next",
+    "game": "pony-dance",
+    "text": "Выбери новый танец.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-dance/combo-next.mp3"
   }
 ]
