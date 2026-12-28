@@ -39,13 +39,13 @@
     filter: drop-shadow(0 0.8cqmin 0.5cqmin #56220633);
   }
   .actor.jump {
-    animation: pony-jump 1.8s ease-in-out;
+    animation: pony-jump 1.8s ease-in-out 2;
   }
   .actor.bow {
-    animation: pony-bow 1.8s ease-in-out;
+    animation: pony-bow 1.8s ease-in-out 2;
   }
   .actor.spin {
-    animation: pony-spin 1.8s ease-in-out;
+    animation: pony-spin 1.8s ease-in-out 2;
   }
   &.feed-pony .actor {
     left: 49%;
@@ -128,6 +128,103 @@
   .treat img {
     width: 100%;
     height: 100%;
+  }
+  .combo-slots {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5%;
+    translate: -50% 0;
+    display: flex;
+    gap: 1.4cqmin;
+  }
+  .slot {
+    width: min(11cqw, 15cqh);
+    height: min(11cqw, 15cqh);
+    display: grid;
+    place-items: center;
+    padding: 0.8cqmin;
+    border-radius: 1rem;
+    background: #fff9e9cc;
+    border: 0.5cqmin dashed #ffbd51;
+    color: #963d23;
+    font-size: min(5cqw, 7cqh);
+    font-weight: 700;
+  }
+  .slot img {
+    width: 100%;
+    height: 100%;
+  }
+  .slot.next {
+    border-style: solid;
+    border-color: #25e6e2;
+  }
+  .slot.now {
+    background: #ffe488;
+    border-style: solid;
+    scale: 1.12;
+  }
+  .dance-modes {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3cqh;
+    background: #fff6e3d9;
+  }
+  .dance-modes h1 {
+    margin: 0;
+    color: #52335b;
+    font-size: min(4.4cqw, 7cqh);
+    text-align: center;
+  }
+  .modes {
+    display: flex;
+    gap: 4cqw;
+  }
+  .modes > * {
+    width: min(38cqw, 62cqh);
+    height: min(30cqw, 50cqh);
+  }
+  .modes .dwell-button {
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none;
+  }
+  .modes .dwell-button--active .mode-card {
+    box-shadow: 0 0 0 0.45rem #34e7ec;
+  }
+  .mode-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2cqh;
+    padding: 2cqmin;
+    border-radius: 1.6rem;
+    background: #fff9e9;
+    border: 0.75cqmin solid #ffbd51;
+    box-shadow: 0 0.8cqmin #963d23;
+    color: #52335b;
+    font-size: min(3cqw, 5cqh);
+    text-align: center;
+  }
+  .mode-card .pics {
+    display: flex;
+    justify-content: center;
+    gap: 1cqw;
+    height: 60%;
+    width: 100%;
+  }
+  .mode-card .pics img {
+    height: 100%;
+    max-width: 32%;
+  }
+  .mode-card .pics img:only-child {
+    max-width: 60%;
   }
   &.feed-pony .choice {
     top: 63%;

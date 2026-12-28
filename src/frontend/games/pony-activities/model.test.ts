@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { canSelect, visibleItems, moves, pairs, teeth } from "./model";
+import {
+  canAddToCombo,
+  canSelect,
+  danceRoundLength,
+  moveMs,
+  moves,
+  pairs,
+  parseDanceMode,
+  poseTimeline,
+  teeth,
+  visibleItems,
+} from "./model";
 
 describe("pony activities", () => {
   it("allows repeated moves but never activates the pony", () => {
@@ -36,5 +47,24 @@ describe("pony activities", () => {
       }
     }
     expect(visibleItems("feed-pony", done)).toEqual([]);
+  });
+  it("dances every movement twice, each pass starting from the second drawing", () => {
+    expect(moveMs).toBe(3600);
+    for (const id of moves) {
+      const timeline = poseTimeline(id);
+      expect(timeline[0]).toEqual([0, true]);
+      expect(timeline).toContainEqual([1800, true]);
+      expect(timeline.every(([at]) => at < moveMs)).toBe(true);
+    }
+  });
+  it("builds a dance of exactly three movements, repeats allowed", () => {
+    expect(canAddToCombo([], "bow")).toBe(true);
+    expect(canAddToCombo(["bow", "bow"], "bow")).toBe(true);
+    expect(canAddToCombo(["jump", "bow", "spin"], "jump")).toBe(false);
+    expect(canAddToCombo([], "pony")).toBe(false);
+    expect(danceRoundLength("combo")).toBe(3);
+    expect(danceRoundLength("single")).toBe(8);
+    expect(parseDanceMode("combo")).toBe("combo");
+    expect(parseDanceMode(["combo"])).toBeUndefined();
   });
 });
