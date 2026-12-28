@@ -96,6 +96,7 @@ export const allowedTelemetryGameIds = [
   "pizza-fractions",
   "pony-band",
   "comb-pony",
+  "pony-wants",
   "repeat-pony",
   "column-math",
   "pony-dance",

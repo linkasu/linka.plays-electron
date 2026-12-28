@@ -14145,5 +14145,47 @@
     "text": "Пони играют по очереди. Посмотри на них в том же порядке.",
     "voice": "jane",
     "path": "/audio/tts/repeat-pony/rules.mp3"
+  },
+  {
+    "id": "pony-wants.prompt",
+    "game": "pony-wants",
+    "text": "Что хочет пони?",
+    "voice": "jane",
+    "path": "/audio/tts/pony-wants/prompt.mp3"
+  },
+  {
+    "id": "pony-wants.rules",
+    "game": "pony-wants",
+    "text": "Посмотри на пони. Дай ей то, что она хочет: еду, воду или кровать.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-wants/rules.mp3"
+  },
+  {
+    "id": "pony-wants.mistake",
+    "game": "pony-wants",
+    "text": "Попробуй ещё раз.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-wants/mistake.mp3"
+  },
+  {
+    "id": "pony-wants.eat",
+    "game": "pony-wants",
+    "text": "Я хочу есть.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-wants/eat.mp3"
+  },
+  {
+    "id": "pony-wants.drink",
+    "game": "pony-wants",
+    "text": "Я хочу пить.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-wants/drink.mp3"
+  },
+  {
+    "id": "pony-wants.sleep",
+    "game": "pony-wants",
+    "text": "Я хочу спать.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-wants/sleep.mp3"
   }
 ]
