@@ -1474,6 +1474,22 @@ export const games: GameInfo[] = [
     defaultDwellMs: 1300,
   },
   {
+    id: "pony-wants",
+    title: "Что хочет пони?",
+    description: "Пони голодная, ей жарко или она сонная: дай ей еду, воду или кровать.",
+    selfDescription: "Дай пони то, что она хочет.",
+    route: "/games/pony-wants",
+    category: "language-aac",
+    icon: "mdi-thought-bubble-outline",
+    skills: ["aac", "vocabulary", "choice"],
+    status: "therapy-ready",
+    stabilityStatus: "publish",
+    tags: ["unreleased"],
+    recommendedSessionSeconds: 120,
+    minTargetSizePx: 190,
+    defaultDwellMs: 1100,
+  },
+  {
     id: "want-dont-want",
     title: "Хочу / не хочу",
     description:

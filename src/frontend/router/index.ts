@@ -95,6 +95,7 @@ import RailsGame from "../games/rails/RailsGame.vue";
 import ReversiLightGame from "../games/reversi-light/ReversiLightGame.vue";
 import RobotVacuumGame from "../games/robot-vacuum/RobotVacuumGame.vue";
 import CombPonyGame from "../games/comb-pony/CombPonyGame.vue";
+import PonyWantsGame from "../games/pony-wants/PonyWantsGame.vue";
 import RepeatPonyGame from "../games/repeat-pony/RepeatPonyGame.vue";
 import ColumnMathGame from "../games/column-math/ColumnMathGame.vue";
 import PonyDanceGame from "../games/pony-dance/PonyDanceGame.vue";
@@ -183,6 +184,7 @@ const gameComponentsById: Record<string, Component> = {
   "snowflakes": SnowflakesGame,
   "moon-path": MoonPathGame,
   "comb-pony": CombPonyGame,
+  "pony-wants": PonyWantsGame,
   "repeat-pony": RepeatPonyGame,
   "column-math": ColumnMathGame,
   "pony-dance": PonyDanceGame,

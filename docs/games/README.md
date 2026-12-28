@@ -22,6 +22,7 @@
 
 | Игра | ID | Документ | Status | Stability | Group |
 |---|---|---|---|---|---|
+| Что хочет пони? | `pony-wants` | [pony-wants.md](pony-wants.md) | `therapy-ready` | `publish` | `ready` |
 | Повтори за пони | `repeat-pony` | [repeat-pony.md](repeat-pony.md) | `therapy-ready` | `publish` | `ready` |
 | Примеры в столбик | `column-math` | [column-math.md](column-math.md) | `therapy-ready` | `publish` | `ready` |
 | Танцы пони | `pony-dance` | [pony-dance.md](pony-dance.md) | `therapy-ready` | `publish` | `ready` |
