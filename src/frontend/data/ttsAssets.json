@@ -14117,5 +14117,33 @@
     "text": "Из восьми вычти шесть.",
     "voice": "jane",
     "path": "/audio/tts/column-math/sub-8-6.mp3"
+  },
+  {
+    "id": "repeat-pony.prompt",
+    "game": "repeat-pony",
+    "text": "Послушай пони и повтори.",
+    "voice": "jane",
+    "path": "/audio/tts/repeat-pony/prompt.mp3"
+  },
+  {
+    "id": "repeat-pony.your-turn",
+    "game": "repeat-pony",
+    "text": "Теперь ты.",
+    "voice": "jane",
+    "path": "/audio/tts/repeat-pony/your-turn.mp3"
+  },
+  {
+    "id": "repeat-pony.mistake",
+    "game": "repeat-pony",
+    "text": "Попробуй ещё раз.",
+    "voice": "jane",
+    "path": "/audio/tts/repeat-pony/mistake.mp3"
+  },
+  {
+    "id": "repeat-pony.rules",
+    "game": "repeat-pony",
+    "text": "Пони играют по очереди. Посмотри на них в том же порядке.",
+    "voice": "jane",
+    "path": "/audio/tts/repeat-pony/rules.mp3"
   }
 ]
