@@ -260,9 +260,16 @@ onMounted(() => {
   inset: 3cqh auto auto 88cqw;
 }
 
+.pony,
+.cards {
+  /* 190 CSS pixels at least: in a narrow window the pony gets smaller, not the targets. */
+  --card: max(18cqw, 11.875rem);
+  --gap: clamp(1rem, 5cqw - 1.6rem, 3cqw);
+}
+
 .pony {
   inset: 14cqh auto 5cqh 1cqw;
-  inline-size: 34cqw;
+  inline-size: min(34cqw, 97cqw - 3 * var(--card) - 2 * var(--gap));
   position: absolute;
 }
 
@@ -300,13 +307,13 @@ onMounted(() => {
 .cards {
   block-size: 56cqh;
   display: flex;
-  gap: 3cqw;
-  inset: 24cqh 2cqw auto auto;
+  gap: var(--gap);
+  inset: 24cqh 1cqw auto auto;
   position: absolute;
 }
 
 .card {
-  inline-size: 18cqw;
+  inline-size: var(--card);
 }
 
 .card :deep(.dwell-button) {
