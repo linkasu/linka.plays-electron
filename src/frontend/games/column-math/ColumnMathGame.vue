@@ -61,7 +61,8 @@ const { setGameTimeout, clearGameTimers } = useGameTimers();
 const running = computed(() => session.status === "running");
 
 const apple = resolvePublicAssetUrl("images/pony-activities/apple.webp");
-const ponyHappy = resolvePublicAssetUrl("images/pony-activities/happy.webp");
+const crate = resolvePublicAssetUrl("images/column-math/crate.webp");
+const ponyCart = resolvePublicAssetUrl("images/column-math/pony-cart.webp");
 const pony = gameArtSrc("comb-pony/pony-3");
 
 const level = ref<Level>();
@@ -179,7 +180,7 @@ function solveTens(example: Problem, details: Record<string, unknown>) {
   if (example.operator === "−") table.rows[0].crates = table.tens;
   table.done = true;
   voice.play(resultPhrase(example), 500);
-  // Counted after the pony has been happy: the last success closes the round.
+  // Counted after the pony has taken the apples away: the last success closes the round.
   setGameTimeout(() => {
     recordSuccess({ ...details, isCorrect: true });
     if (running.value) openProblem();
@@ -217,7 +218,7 @@ function restart() {
 
 onMounted(() => {
   voice.warm();
-  for (const src of [apple, ponyHappy, pony]) new Image().src = src;
+  for (const src of [apple, crate, ponyCart, pony]) new Image().src = src;
 });
 
 function example({ problems }: Level) {
@@ -316,14 +317,17 @@ const borrowedUnits = computed(() =>
         </div>
       </div>
 
+      <!-- Solved: the pony takes the apples away in the place of the answers. -->
       <img
-        class="pony"
-        :class="{ 'pony--happy': table.done }"
-        :src="table.done ? ponyHappy : pony"
+        v-if="table.done"
+        class="cart"
+        :class="{ 'cart--held': !running }"
+        :src="ponyCart"
         alt=""
       />
+      <img v-else class="pony" :src="pony" alt="" />
 
-      <div class="answers">
+      <div v-if="!table.done" class="answers">
         <GameDwellButton
           v-for="value in question?.options ?? []"
           :key="`${question?.column}-${value}`"
@@ -508,7 +512,7 @@ const borrowedUnits = computed(() =>
 }
 
 .crate {
-  inline-size: 7cqw;
+  inline-size: 9cqw;
 }
 
 .crate--carried {
@@ -539,8 +543,18 @@ const borrowedUnits = computed(() =>
   position: absolute;
 }
 
-.pony--happy {
-  animation: cheer 700ms ease-in-out infinite alternate;
+.cart {
+  animation: drive 2600ms ease-out both;
+  block-size: 38cqh;
+  inset: auto 0 2cqh;
+  margin-inline: auto;
+  max-inline-size: 90cqw;
+  object-fit: contain;
+  position: absolute;
+}
+
+.cart--held {
+  animation-play-state: paused;
 }
 
 .answers {
@@ -580,9 +594,9 @@ const borrowedUnits = computed(() =>
   }
 }
 
-@keyframes cheer {
-  to {
-    transform: translateY(-4cqh);
+@keyframes drive {
+  from {
+    transform: translateX(-90cqw);
   }
 }
 
@@ -597,7 +611,7 @@ const borrowedUnits = computed(() =>
 
 @media (prefers-reduced-motion: reduce) {
   .crate--carried,
-  .pony--happy,
+  .cart,
   .answer--wrong {
     animation: none;
   }
