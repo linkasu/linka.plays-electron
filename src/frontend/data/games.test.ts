@@ -16,6 +16,7 @@ describe("game registry", () => {
 
   it("shows unreleased games only in test builds from develop", () => {
     for (const id of [
+      "repeat-pony",
       "column-math",
       "pony-dance",
       "brush-teeth",
