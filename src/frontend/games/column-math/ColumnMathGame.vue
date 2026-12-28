@@ -134,6 +134,8 @@ function choose(value: number) {
   const example = problem.value;
   if (!running.value || !asking.value || !current || !example) return;
   asking.value = false;
+  // A quick answer must not leave the rest of the question to talk over what comes next.
+  voice.cancelPending();
   const details = {
     targetId: `${gameId}:answer:${value}`,
     expression: `${example.a} ${example.operator} ${example.b}`,
