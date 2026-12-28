@@ -1,6 +1,12 @@
 export type Activity = "pony-dance" | "brush-teeth" | "feed-pony";
 
 export const moves = ["jump", "bow", "spin"];
+/** When a moving pony changes between its two drawings, ms; the movement starts from the second. */
+export const poseSwaps: Record<string, number[]> = {
+  jump: [450, 1250],
+  bow: [450, 1350],
+  spin: [450, 900, 1350],
+};
 export const teeth = ["tooth-1", "tooth-2", "tooth-3", "tooth-4", "tooth-5", "tooth-6"];
 export const pairs = [
   ["apple", "carrot"],

@@ -13,7 +13,15 @@ import { findGame } from "../../data/games";
 import { createPonyBand } from "../pony-band/band";
 import { ponyStyles, ponyRoles } from "../pony-band/model";
 import { resolvePublicAssetUrl } from "../../core/publicAsset";
-import { type Activity, labels, canSelect, roundLength, visibleItems } from "./model";
+import {
+  type Activity,
+  labels,
+  canSelect,
+  moves,
+  poseSwaps,
+  roundLength,
+  visibleItems,
+} from "./model";
 import { createFoley } from "./foley";
 import "./scene.css";
 
@@ -47,13 +55,18 @@ const edges = [780, 866, 954, 1058, 1154, 1237, 1320];
 const backdrop = art(dance ? "stage" : brush ? "smile" : "meadow");
 const idle = gameArtSrc(dance ? "comb-pony/pony-6" : "comb-pony/pony-3");
 const pose = ref("");
-const actor = computed(() => (pose.value ? art(pose.value) : idle));
+/** Dance only: the second drawing of the movement is on the stage. */
+const second = ref(false);
+const actor = computed(() => {
+  if (!pose.value) return idle;
+  return art(dance && second.value ? `${pose.value}-2` : pose.value);
+});
 
 onMounted(() => {
   const preload = brush
     ? ["brush", "sparkle"]
     : dance
-      ? []
+      ? moves.map((move) => `${move}-2`)
       : ["eat", "happy", "hay", "bread", "sugar", "cookie"];
   for (const name of preload) new Image().src = art(name);
 });
@@ -61,8 +74,11 @@ onMounted(() => {
 function select(id: string) {
   if (!running.value || active.value || !canSelect(gameId, done.value, id)) return;
   active.value = id;
-  if (dance) pose.value = id;
-  else if (!brush) {
+  if (dance) {
+    pose.value = id;
+    second.value = true;
+    for (const at of poseSwaps[id]) setGameTimeout(() => (second.value = !second.value), at);
+  } else if (!brush) {
     setGameTimeout(() => (pose.value = "eat"), 400);
     setGameTimeout(() => (pose.value = "happy"), 1110);
   }
