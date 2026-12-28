@@ -150,6 +150,8 @@ function choose(role: Singer) {
     return;
   }
   clearGameTimeout(idleTimer);
+  // The melody is over: nothing can be chosen while the last note sounds.
+  phase.value = "listen";
   setGameTimeout(() => party(details), noteMs);
 }
 
