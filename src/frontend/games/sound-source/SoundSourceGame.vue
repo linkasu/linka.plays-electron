@@ -10,111 +10,21 @@ import { useGameSessionFor } from "../../composables/useGameSessionFor";
 import { gameArtSrc } from "../../core/gameArt";
 import { resolveMenuRoute } from "../../core/menuMode";
 import { resolvePublicAssetUrl } from "../../core/publicAsset";
-import { advanceSoundSourceHint, type SoundSourceHintState } from "./model";
-
-type SoundSource = {
-  id: string;
-  wordId?: string;
-  /** Our own drawing, for sources without a word picture. */
-  artId?: string;
-  title: string;
-  soundLabel: string;
-  icon: string;
-  visual?: string;
-  accent: string;
-  wash: string;
-  soundPath: string;
-  cueMs: number;
-  volume: number;
-};
-
-type SoundRound = {
-  roundId: string;
-  target: SoundSource;
-  choices: SoundSource[];
-};
+import {
+  advanceSoundSourceHint,
+  createSoundOrder,
+  createSoundRound,
+  soundSources,
+  type SoundRound,
+  type SoundSource,
+  type SoundSourceHintState,
+} from "./model";
 
 type CachedSourceAudio = {
   audio: HTMLAudioElement;
   sourceNode?: MediaElementAudioSourceNode;
   pannerNode?: StereoPannerNode;
 };
-
-const soundSources: SoundSource[] = [
-  {
-    id: "shell",
-    wordId: "shell",
-    title: "Ракушка",
-    soundLabel: "морская волна",
-    icon: "mdi-waves",
-    visual: "🐚",
-    accent: "#5ab8c8",
-    wash: "#ddfbff",
-    soundPath: "/audio/sfx/sound-source/shell-wave.mp3",
-    cueMs: 3300,
-    volume: 0.38,
-  },
-  {
-    id: "bell",
-    wordId: "bell",
-    title: "Колокольчик",
-    soundLabel: " звон",
-    icon: "mdi-bell-outline",
-    accent: "#f0b64a",
-    wash: "#fff1c8",
-    soundPath: "/audio/sfx/sound-source/bell.mp3",
-    cueMs: 2600,
-    volume: 0.32,
-  },
-  {
-    id: "bird",
-    wordId: "bird",
-    title: "Птичка",
-    soundLabel: "лёгкая песня",
-    icon: "mdi-bird",
-    accent: "#8dbb5d",
-    wash: "#eef8d8",
-    soundPath: "/audio/sfx/sound-source/bird.mp3",
-    cueMs: 1200,
-    volume: 0.34,
-  },
-  {
-    id: "stream",
-    title: "Ручей",
-    soundLabel: " вода",
-    artId: "sound-source/stream",
-    icon: "mdi-water",
-    accent: "#6b9dec",
-    wash: "#e5f0ff",
-    soundPath: "/audio/sfx/sound-source/stream.mp3",
-    cueMs: 3200,
-    volume: 0.36,
-  },
-  {
-    id: "leaf",
-    wordId: "leaf",
-    title: "Лист",
-    soundLabel: "шорох листа",
-    icon: "mdi-leaf",
-    accent: "#68b78d",
-    wash: "#e4f8ec",
-    soundPath: "/audio/sfx/sound-source/leaf.mp3",
-    cueMs: 2600,
-    volume: 0.32,
-  },
-  {
-    id: "speaker",
-    title: "Динамик",
-    soundLabel: "музыка",
-    artId: "sound-source/speaker",
-    icon: "mdi-speaker",
-    accent: "#b28be8",
-    wash: "#f2e9ff",
-    soundPath: "/audio/sfx/sound-source/speaker.mp3",
-    cueMs: 2900,
-    volume: 0.28,
-  },
-];
 
 const router = useRouter();
 const selectedSourceId = ref("");
@@ -154,7 +64,9 @@ const {
   finishOnMistakes: false,
 });
 
-const round = reactive<SoundRound>(createRound(0));
+/** Every game asks eight different sounds out of twelve. */
+let order = createSoundOrder();
+const round = reactive<SoundRound>(createSoundRound(0, order));
 const resultVisible = computed(() => session.status === "finished");
 const promptText = computed(() =>
   session.settings.sound
@@ -167,24 +79,8 @@ const promptAudio = useGamePromptAudio({
   soundEnabled: toRef(session.settings, "sound"),
 });
 
-function createRound(step: number): SoundRound {
-  const count = Math.min(4, 2 + Math.floor(step / 3));
-  const offset = (step * 2) % soundSources.length;
-  const choices = Array.from(
-    { length: count },
-    (_, index) => soundSources[(offset + index) % soundSources.length],
-  );
-  if (step % 2 === 1) choices.reverse();
-
-  return {
-    roundId: `sound-source-${step}`,
-    target: choices[(step + 1) % choices.length],
-    choices,
-  };
-}
-
 function setRound(step: number) {
-  Object.assign(round, createRound(step));
+  Object.assign(round, createSoundRound(step, order));
   selectedSourceId.value = "";
   lastMistakeSourceId.value = "";
   mistakenSourceIds.clear();
@@ -270,7 +166,7 @@ async function chooseSource(source: SoundSource) {
   pendingAudio.value = true;
   selectedSourceId.value = source.id;
   // Testers: «"Волна найдена" переписываем на что-то более адекватное и детское».
-  feedbackMessage.value = `Да, так звучит ${source.title.toLowerCase()}.`;
+  feedbackMessage.value = `Да, так ${source.plural ? "звучат" : "звучит"} ${source.title.toLowerCase()}.`;
   recordSuccess({ roundId: round.roundId, targetId: source.id, sound: source.soundLabel });
   await playSourceCue(source, "success");
   await promptAudio.playSequenceAndWait([`sound-source.correct.${source.id}`], 80);
@@ -379,6 +275,7 @@ function restart() {
   window.clearTimeout(nextRoundTimer);
   stopCurrentAudio();
   startSession();
+  order = createSoundOrder();
   setRound(0);
 }
 
@@ -549,7 +446,7 @@ onUnmounted(() => {
                 <div class="source-caption text-subtitle-1 text-md-h6 font-weight-bold mt-1">
                   {{
                     selectedSourceId === source.id
-                      ? "Да, так звучит"
+                      ? `Да, так ${source.plural ? "звучат" : "звучит"}`
                       : lastMistakeSourceId === source.id
                         ? "Не отсюда"
                         : active
