@@ -14733,5 +14733,152 @@
     "text": "Пусть играет ковбелл.",
     "voice": "jane",
     "path": "/audio/tts/pony-band/task-kovbell.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.dishes",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони помыть посуду.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-dishes.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.flower",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони полить цветок.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-flower.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.kettle",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони поставить чайник.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-kettle.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.bed",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони заправить кровать.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-bed.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.toys",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони убрать игрушки.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-toys.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.shelf",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони вытереть пыль.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-shelf.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.laundry",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони постирать бельё.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-laundry.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.line",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони повесить бельё.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-line.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.mirror",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони помыть зеркало.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-mirror.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.trash",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони вынести мусор.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-trash.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.floor",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони подмести пол.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-floor.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.boots",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони помыть сапожки.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-boots.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.flowers",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони полить цветы.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-flowers.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.apples",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони собрать яблоки.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-apples.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.kitten",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони покормить котёнка.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-kitten.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.table",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони накрыть на стол.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-table.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.lamp",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони зажечь лампу.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-lamp.mp3"
+  },
+  {
+    "id": "pony-housekeeper.task.door",
+    "game": "pony-housekeeper",
+    "text": "Помоги пони открыть дверь.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/task-door.mp3"
+  },
+  {
+    "id": "pony-housekeeper.mode-choice",
+    "game": "pony-housekeeper",
+    "text": "Как будем играть?",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/mode-choice.mp3"
+  },
+  {
+    "id": "pony-housekeeper.help-prompt",
+    "game": "pony-housekeeper",
+    "text": "Послушай, что просит пони, и помоги ей.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/help-prompt.mp3"
+  },
+  {
+    "id": "pony-housekeeper.mistake",
+    "game": "pony-housekeeper",
+    "text": "Попробуй ещё раз.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-housekeeper/mistake.mp3"
   }
 ]

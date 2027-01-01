@@ -163,6 +163,17 @@ export function chorePhraseAssetId(id: string) {
   return `pony-housekeeper.done.${id}`;
 }
 
+/** «Помоги пони полить цветок.» — the request in the «Помоги пони» mode. */
+export function choreTaskAssetId(id: string) {
+  return `pony-housekeeper.task.${id}`;
+}
+
+/** «Помоги пони»: which of the chores still to do is asked next. */
+export function pickTask(states: Record<string, ChoreState>, random = Math.random) {
+  const left = Object.keys(states).filter((id) => states[id] === "todo");
+  return left[Math.floor(random() * left.length)];
+}
+
 /** A chore can be started when it still needs doing and the pony is free. */
 export function canStart(states: Record<string, ChoreState>, id: string) {
   const busy = Object.values(states).some((state) => state === "doing");
