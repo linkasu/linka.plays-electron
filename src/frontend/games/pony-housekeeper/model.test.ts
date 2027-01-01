@@ -3,8 +3,10 @@ import ttsAssets from "../../data/ttsAssets.json";
 import {
   canStart,
   chorePhraseAssetId,
+  choreTaskAssetId,
   freshStates,
   kitchen,
+  pickTask,
   roomDone,
   rooms,
   totalChores,
@@ -21,6 +23,15 @@ describe("pony housekeeper", () => {
     states.kettle = "done";
     expect(canStart(states, "kettle")).toBe(false);
     expect(canStart(states, "dishes")).toBe(true);
+  });
+
+  it("«Помоги пони» asks only for chores that are still to do", () => {
+    const states = freshStates(kitchen);
+    states.dishes = "done";
+    const asked = new Set(Array.from({ length: 60 }, () => pickTask(states)));
+    expect([...asked].sort()).toEqual(["flower", "kettle"]);
+    states.flower = states.kettle = "done";
+    expect(pickTask(states)).toBeUndefined();
   });
 
   it("is done when every chore is done", () => {
@@ -82,6 +93,7 @@ describe("pony housekeeper", () => {
         expect(chore.x - chore.width / 2).toBeGreaterThan(0);
         expect(chore.x + chore.width / 2).toBeLessThan(1);
         expect(voiced.has(chorePhraseAssetId(chore.id)), chore.id).toBe(true);
+        expect(voiced.has(choreTaskAssetId(chore.id)), chore.id).toBe(true);
       }
     }
     expect(voiced.has("pony-housekeeper.prompt")).toBe(true);

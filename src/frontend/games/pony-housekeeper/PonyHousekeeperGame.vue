@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref, toRef } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import GameDwellButton from "../../components/game/GameDwellButton.vue";
 import GameHud from "../../components/game/GameHud.vue";
 import GameResultDialog from "../../components/game/GameResultDialog.vue";
 import { useGamePromptAudio } from "../../composables/useGamePromptAudio";
 import { useGameSessionFor } from "../../composables/useGameSessionFor";
+import { useGameTimers } from "../../composables/useGameTimers";
 import { useStartPromptAudio } from "../../composables/useStartPromptAudio";
 import { gameArtSrc } from "../../core/gameArt";
 import { resolveMenuRoute } from "../../core/menuMode";
@@ -13,9 +14,11 @@ import {
   canStart,
   choreDone,
   chorePhraseAssetId,
+  choreTaskAssetId,
   choreTodo,
   freshStates,
   guests,
+  pickTask,
   roomDone,
   rooms,
   totalChores,
@@ -30,7 +33,15 @@ const celebrateMs = 3200;
 /** After a room is done: the pony is happy, «Всё сделано!», then the next room opens. */
 const nextRoomMs = 4200;
 
+// «Помоги пони» (openspec/changes/08-housekeeper-help): a second mode chosen on entry. The voice
+// asks for one chore, the child finds it. The free mode is unchanged. Kept in the address, so a
+// new round of a longer session keeps it.
+type HousekeeperMode = "free" | "help";
 const router = useRouter();
+const route = useRoute();
+const mode = ref<HousekeeperMode | undefined>(
+  route.query.mode === "free" || route.query.mode === "help" ? route.query.mode : undefined,
+);
 const {
   session,
   durationMs,
@@ -40,8 +51,10 @@ const {
   resumeSession,
   finishSession,
   recordSuccess,
+  recordMistake,
   startSession,
 } = useGameSessionFor("pony-housekeeper", {
+  autoStart: !!mode.value,
   maxSteps: totalChores,
   overrides: {
     preset: "gentle",
@@ -55,15 +68,29 @@ const {
   finishOnMistakes: false,
 });
 const soundEnabled = toRef(session.settings, "sound");
-useStartPromptAudio({ gameId: "pony-housekeeper", soundEnabled });
+useStartPromptAudio({
+  gameId: "pony-housekeeper",
+  soundEnabled,
+  assetId: !mode.value
+    ? "pony-housekeeper.mode-choice"
+    : mode.value === "help"
+      ? "pony-housekeeper.help-prompt"
+      : "pony-housekeeper.prompt",
+});
 const voice = useGamePromptAudio({
   gameId: "pony-housekeeper",
   soundEnabled,
   warmAssetIds: [
     ...rooms[0].chores.map((c) => chorePhraseAssetId(c.id)),
     "pony-housekeeper.all-done",
+    "pony-housekeeper.mistake",
   ],
 });
+
+const modeCards: { id: HousekeeperMode; title: string; art: string }[] = [
+  { id: "free", title: "Играть самому", art: "pony-housekeeper/pony-stand" },
+  { id: "help", title: "Помоги пони", art: "pony-housekeeper/pony-water" },
+];
 
 const roomIndex = ref(0);
 const room = computed(() => rooms[roomIndex.value]);
@@ -79,38 +106,69 @@ const pony = reactive({
   happy: false,
 });
 const resultVisible = computed(() => session.status === "finished");
-const timers: number[] = [];
+// These timers wait while the game is paused: the pony does not finish a chore on pause.
+const { setGameTimeout, clearGameTimers } = useGameTimers();
+/** «Помоги пони»: the chore the voice asks for. */
+const task = ref<string>();
 
-function later(ms: number, action: () => void) {
-  timers.push(window.setTimeout(action, ms));
+function askTask(delayMs: number) {
+  if (mode.value !== "help") return;
+  task.value = pickTask(states);
+  sayTask(delayMs);
 }
 
-function clearTimers() {
-  for (const timer of timers.splice(0)) window.clearTimeout(timer);
+function sayTask(delayMs: number) {
+  const asked = task.value;
+  if (asked) setGameTimeout(() => voice.play(choreTaskAssetId(asked), 0), delayMs);
+}
+
+function chooseMode(next: HousekeeperMode) {
+  mode.value = next;
+  void router.replace({ query: { ...route.query, mode: next } });
+  restart();
+  voice.play(next === "help" ? "pony-housekeeper.help-prompt" : "pony-housekeeper.prompt", 300);
+}
+
+function selectChore(chore: Chore) {
+  if (session.status !== "running" || !canStart(states, chore.id)) return;
+  if (mode.value === "help" && chore.id !== task.value) {
+    recordMistake({ targetId: `pony-housekeeper:${chore.id}`, expected: task.value });
+    clearGameTimers();
+    voice.play("pony-housekeeper.mistake", 0);
+    sayTask(1900);
+    return;
+  }
+  doChore(chore);
 }
 
 function doChore(chore: Chore) {
-  if (session.status !== "running" || !canStart(states, chore.id)) return;
   states[chore.id] = "doing";
   pony.facing = chore.ponyX < pony.x ? "left" : "right";
   pony.x = chore.ponyX;
   pony.bottom = chore.ponyBottom;
-  later(walkMs, () => {
+  setGameTimeout(() => {
     pony.facing = chore.facing;
     pony.pose = chore.pose;
-  });
-  later(walkMs + workMs, () => {
+  }, walkMs);
+  setGameTimeout(() => {
     states[chore.id] = "done";
     pony.pose = "stand";
     recordSuccess({ targetId: `pony-housekeeper:${chore.id}`, room: room.value.id });
     voice.play(chorePhraseAssetId(chore.id), 0);
-    if (!roomDone(states)) return;
+    if (!roomDone(states)) {
+      askTask(2300);
+      return;
+    }
     pony.happy = true;
-    later(1800, () => voice.play("pony-housekeeper.all-done", 0));
+    setGameTimeout(() => voice.play("pony-housekeeper.all-done", 0), 1800);
     if (roomIndex.value >= rooms.length - 1)
-      later(1800 + celebrateMs, () => finishSession("max-steps"));
-    else later(nextRoomMs, () => openRoom(roomIndex.value + 1));
-  });
+      setGameTimeout(() => finishSession("max-steps"), 1800 + celebrateMs);
+    else
+      setGameTimeout(() => {
+        openRoom(roomIndex.value + 1);
+        askTask(900);
+      }, nextRoomMs);
+  }, walkMs + workMs);
 }
 
 function resetPony() {
@@ -173,19 +231,20 @@ const sceneStyle = computed(() => ({
 }));
 
 function restart() {
-  clearTimers();
+  clearGameTimers();
   openRoom(0);
   startSession();
+  askTask(3600);
 }
 
 onMounted(() => {
   voice.warm();
   preload(0);
   for (const guest of guests) new Image().src = gameArtSrc(guest);
+  askTask(3600);
 });
 
 onUnmounted(() => {
-  clearTimers();
   voice.cancelPending();
 });
 </script>
@@ -205,7 +264,36 @@ onUnmounted(() => {
       @resume="resumeSession"
     />
 
-    <div :key="room.id" class="scene" :style="sceneStyle" role="img" :aria-label="room.title">
+    <main v-if="!mode" class="modes">
+      <h1 class="text-h4 text-md-h3 font-weight-bold">Как будем играть?</h1>
+      <div class="modes__cards">
+        <GameDwellButton
+          v-for="card in modeCards"
+          :key="card.id"
+          :target-id="`pony-housekeeper:mode:${card.id}`"
+          :dwell-ms="session.settings.dwellMs"
+          min-height="0"
+          color="#fffaf0"
+          @select="chooseMode(card.id)"
+        >
+          <template #default>
+            <div class="mode-card">
+              <img :src="gameArtSrc(card.art)" alt="" />
+              <strong class="text-h5 text-md-h4 font-weight-bold">{{ card.title }}</strong>
+            </div>
+          </template>
+        </GameDwellButton>
+      </div>
+    </main>
+
+    <div
+      v-else
+      :key="room.id"
+      class="scene"
+      :style="sceneStyle"
+      role="img"
+      :aria-label="room.title"
+    >
       <GameDwellButton
         v-for="chore in room.chores"
         :key="chore.id"
@@ -217,7 +305,7 @@ onUnmounted(() => {
         :hit-padding="16"
         min-height="0"
         color="transparent"
-        @select="doChore(chore)"
+        @select="selectChore(chore)"
       >
         <template #default>
           <img
@@ -281,6 +369,44 @@ onUnmounted(() => {
   inline-size: 100vw;
   overflow: hidden;
   position: relative;
+}
+
+.modes {
+  align-content: center;
+  block-size: calc(100dvh - var(--game-hud-clearance, 10.5rem));
+  box-sizing: border-box;
+  display: grid;
+  gap: clamp(1rem, 4vmin, 2.5rem);
+  inset-block-start: var(--game-hud-clearance, 10.5rem);
+  inset-inline: 0;
+  justify-items: center;
+  padding: clamp(1rem, 3vmin, 2rem);
+  position: absolute;
+  text-align: center;
+}
+
+.modes__cards {
+  display: grid;
+  gap: clamp(2rem, 7vw, 6rem);
+  grid-template-columns: repeat(2, min(34vw, 50dvh));
+}
+
+.modes__cards :deep(.dwell-button) {
+  border-radius: clamp(1rem, 3vmin, 2rem) !important;
+}
+
+.mode-card {
+  align-items: center;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding: clamp(0.5rem, 2vmin, 1.25rem);
+}
+
+.mode-card img {
+  aspect-ratio: 1;
+  inline-size: 100%;
+  object-fit: contain;
 }
 
 /* The kitchen: 16:9, as large as fits under the top bar. */
