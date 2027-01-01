@@ -14880,5 +14880,47 @@
     "text": "Попробуй ещё раз.",
     "voice": "jane",
     "path": "/audio/tts/pony-housekeeper/mistake.mp3"
+  },
+  {
+    "id": "sound-source.correct.drum",
+    "game": "sound-source",
+    "text": "Да, так звучит барабан.",
+    "voice": "jane",
+    "path": "/audio/tts/sound-source/correct-drum.mp3"
+  },
+  {
+    "id": "sound-source.correct.dog",
+    "game": "sound-source",
+    "text": "Да, так звучит собака.",
+    "voice": "jane",
+    "path": "/audio/tts/sound-source/correct-dog.mp3"
+  },
+  {
+    "id": "sound-source.correct.cat",
+    "game": "sound-source",
+    "text": "Да, так звучит кошка.",
+    "voice": "jane",
+    "path": "/audio/tts/sound-source/correct-cat.mp3"
+  },
+  {
+    "id": "sound-source.correct.cow",
+    "game": "sound-source",
+    "text": "Да, так звучит корова.",
+    "voice": "jane",
+    "path": "/audio/tts/sound-source/correct-cow.mp3"
+  },
+  {
+    "id": "sound-source.correct.train",
+    "game": "sound-source",
+    "text": "Да, так звучит поезд.",
+    "voice": "jane",
+    "path": "/audio/tts/sound-source/correct-train.mp3"
+  },
+  {
+    "id": "sound-source.correct.clock",
+    "game": "sound-source",
+    "text": "Да, так звучат часы.",
+    "voice": "jane",
+    "path": "/audio/tts/sound-source/correct-clock.mp3"
   }
 ]

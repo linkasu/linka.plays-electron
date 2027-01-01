@@ -19,6 +19,8 @@ Self-contained Windows-лаунчер включает .NET 10 и WPF runtime Mi
   перераспространение отдельных файлов, в том числе вместе с исходниками. Исключение
   этих звуков из GPL-заявления не разрешает раздачу файлов в открытом репозитории:
   нужны замена записей или отдельное разрешение правообладателя.
+- `public/audio/sfx/sound-source/{dog,cat,cow,clock,train}.mp3` — BigSoundBank (Joseph Sardin), CC0 1.0;
+  ссылки на исходные записи в README этого каталога. `drum.mp3` — свой ритм, набор FluidR3_GM (MIT).
 - `public/audio/music/pony-band/` — своя музыка «Пони-оркестра» (ноты в
   `scripts/pony-band-music/styles.py`), озвучена сторонним набором инструментов FluidR3_GM
   (MIT, Copyright Frank Wen). Условия FluidR3_GM относятся к набору инструментов,
