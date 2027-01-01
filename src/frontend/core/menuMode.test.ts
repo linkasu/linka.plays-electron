@@ -57,6 +57,19 @@ describe("return to the source menu", () => {
     updateMenuReturnNavigation("/games/find-color", "/menu/specialist", undefined, undefined);
     expect(readMenuReturn("specialist", "1")).toBeUndefined();
   });
+  it("keeps the snapshot while the launched game only changes its own query", () => {
+    rememberMenuReturn(context);
+    updateMenuReturnNavigation("/games/find-color", "/menu/specialist", "specialist", undefined);
+    updateMenuReturnNavigation("/games/find-color", "/games/find-color", undefined, undefined);
+    updateMenuReturnNavigation("/menu/specialist", "/games/find-color", undefined, "1");
+    expect(readMenuReturn("specialist", "1")).toEqual(context);
+  });
+  it("drops the snapshot when another game is opened", () => {
+    rememberMenuReturn(context);
+    updateMenuReturnNavigation("/games/find-color", "/menu/specialist", "specialist", undefined);
+    updateMenuReturnNavigation("/games/open-door", "/games/find-color", undefined, undefined);
+    expect(readMenuReturn("specialist", "1")).toBeUndefined();
+  });
   it("rejects a prepared snapshot for a different game or menu mode", () => {
     for (const [path, mode] of [
       ["/games/open-door", "specialist"],
