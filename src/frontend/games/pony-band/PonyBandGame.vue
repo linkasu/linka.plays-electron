@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref, toRef, watch } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import GameDwellButton from "../../components/game/GameDwellButton.vue";
 import GameHud from "../../components/game/GameHud.vue";
 import GameResultDialog from "../../components/game/GameResultDialog.vue";
 import { useGameSessionFor } from "../../composables/useGameSessionFor";
+import { useGamePromptAudio } from "../../composables/useGamePromptAudio";
+import { useGameTimers } from "../../composables/useGameTimers";
 import { useStartPromptAudio } from "../../composables/useStartPromptAudio";
 import { gameArtSrc } from "../../core/gameArt";
 import { resolveMenuRoute } from "../../core/menuMode";
@@ -12,6 +14,7 @@ import { createPonyBand } from "./band";
 import {
   beatSeconds,
   conductorArtId,
+  conductorTaskAssetId,
   nextStyleIndex,
   ponyArtId,
   ponyRoles,
@@ -28,7 +31,17 @@ const ponyColors: Record<PonyRole, string> = {
   sparkle: "#ff6fae",
 };
 
+// «Задание дирижёра» (docs/ideas/pony-games.md #10; owner 01.01.2027): a second mode chosen on
+// entry. The conductor names an instrument, the child finds that pony and its part joins; after
+// all six the whole song plays. The free mode is unchanged.
+type BandMode = "free" | "task";
+const taskSteps = 6;
 const router = useRouter();
+const route = useRoute();
+// Kept in the address, like «Танцы пони», so «Ещё раз» keeps the mode.
+const mode = ref<BandMode | undefined>(
+  route.query.mode === "free" || route.query.mode === "task" ? route.query.mode : undefined,
+);
 const {
   session,
   durationMs,
@@ -37,9 +50,13 @@ const {
   pauseSession,
   resumeSession,
   recordEvent,
+  recordSuccess,
+  recordMistake,
+  finishSession,
   startSession,
 } = useGameSessionFor("pony-band", {
-  maxSteps: 8,
+  autoStart: !!mode.value,
+  maxSteps: mode.value === "task" ? taskSteps : 8,
   overrides: {
     preset: "gentle",
     targetScale: 1.45,
@@ -52,7 +69,22 @@ const {
   finishOnMistakes: false,
 });
 const soundEnabled = toRef(session.settings, "sound");
-useStartPromptAudio({ gameId: "pony-band", soundEnabled });
+useStartPromptAudio({
+  gameId: "pony-band",
+  soundEnabled,
+  assetId: mode.value ? "pony-band.prompt" : "pony-band.mode-choice",
+});
+const voice = useGamePromptAudio({
+  gameId: "pony-band",
+  soundEnabled,
+  warmAssetIds: ["pony-band.task-mistake", "pony-band.task-done"],
+});
+const { setGameTimeout, clearGameTimers } = useGameTimers();
+/** Task mode: the order of the six instruments, and which one is asked now. */
+const taskOrder = ref<PonyRole[]>([]);
+const taskIndex = ref(0);
+const expected = computed(() => taskOrder.value[taskIndex.value]);
+const taskDone = computed(() => mode.value === "task" && taskIndex.value >= taskOrder.value.length);
 
 const styleIndex = ref(0);
 const style = computed(() => ponyStyles[styleIndex.value]);
@@ -66,6 +98,7 @@ const beatStyle = computed(() => ({ "--pony-beat": `${beatSeconds(style.value)}s
 
 function togglePony(role: PonyRole) {
   if (!canPlay.value) return;
+  if (mode.value === "task") return answerTask(role);
   const on = !playing.has(role);
   if (on) playing.add(role);
   else playing.delete(role);
@@ -78,6 +111,60 @@ function changeStyle() {
   styleIndex.value = nextStyleIndex(styleIndex.value);
   recordEvent("target-click", { targetId: "pony-band:conductor", style: style.value.id });
   void band.setStyle(style.value);
+  // The instruments are different in the new costume: say the task again.
+  if (mode.value === "task" && !taskDone.value) sayTask(500);
+}
+
+function shuffled<T>(items: readonly T[]) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function sayTask(delayMs = 0) {
+  const role = expected.value;
+  if (role) voice.play(conductorTaskAssetId(style.value, role), delayMs);
+}
+
+function startTask() {
+  taskOrder.value = shuffled(ponyRoles);
+  taskIndex.value = 0;
+  sayTask(2600);
+}
+
+function answerTask(role: PonyRole) {
+  if (taskDone.value || playing.has(role)) return;
+  if (role !== expected.value) {
+    recordMistake({ targetId: `pony-band:${role}`, expected: expected.value });
+    voice.play("pony-band.task-mistake", 0);
+    return;
+  }
+  playing.add(role);
+  void band.setRole(role, true);
+  recordSuccess({ targetId: `pony-band:${role}`, style: style.value.id });
+  taskIndex.value += 1;
+  if (!taskDone.value) {
+    sayTask(1600);
+    return;
+  }
+  // All six play: the whole song, then the result.
+  voice.play("pony-band.task-done", 1200);
+  setGameTimeout(() => finishSession("max-steps"), 12000);
+}
+
+function chooseMode(next: BandMode) {
+  mode.value = next;
+  void router.replace({ query: { ...route.query, mode: next } });
+  session.maxSteps = session.settings.maxSteps = next === "task" ? taskSteps : 8;
+  restart();
+}
+
+function ponyDisabled(role: PonyRole) {
+  if (!canPlay.value) return true;
+  return mode.value === "task" && (taskDone.value || playing.has(role));
 }
 
 function ponyLabel(role: PonyRole) {
@@ -86,9 +173,11 @@ function ponyLabel(role: PonyRole) {
 }
 
 function restart() {
+  clearGameTimers();
   band.stopAll();
   playing.clear();
   startSession();
+  if (mode.value === "task") startTask();
 }
 
 watch(
@@ -106,9 +195,13 @@ watch(soundEnabled, (value) => band.setMuted(!value), { immediate: true });
 
 onMounted(() => {
   void band.preload(style.value);
+  voice.warm();
+  if (mode.value === "task") startTask();
 });
 
 onUnmounted(() => {
+  clearGameTimers();
+  voice.cancelPending();
   band.dispose();
 });
 
@@ -132,7 +225,41 @@ if (import.meta.env.DEV) {
       @resume="resumeSession"
     />
 
-    <main class="pony-stage">
+    <main v-if="!mode" class="band-modes">
+      <h1 class="text-h4 text-md-h3 font-weight-bold">Как будем играть?</h1>
+      <div class="band-modes__cards">
+        <GameDwellButton
+          target-id="pony-band:mode:free"
+          :dwell-ms="session.settings.dwellMs"
+          min-height="0"
+          color="#fffaf0"
+          @select="chooseMode('free')"
+        >
+          <template #default>
+            <div class="mode-card">
+              <img :src="gameArtSrc(ponyArtId('pop', 'chords'))" alt="" />
+              <strong class="text-h5 text-md-h4 font-weight-bold">Играть самому</strong>
+            </div>
+          </template>
+        </GameDwellButton>
+        <GameDwellButton
+          target-id="pony-band:mode:task"
+          :dwell-ms="session.settings.dwellMs"
+          min-height="0"
+          color="#fffaf0"
+          @select="chooseMode('task')"
+        >
+          <template #default>
+            <div class="mode-card">
+              <img :src="gameArtSrc(conductorArtId('pop'))" alt="" />
+              <strong class="text-h5 text-md-h4 font-weight-bold">Задание дирижёра</strong>
+            </div>
+          </template>
+        </GameDwellButton>
+      </div>
+    </main>
+
+    <main v-else class="pony-stage">
       <GameDwellButton
         class="conductor"
         target-id="pony-band:conductor"
@@ -164,7 +291,7 @@ if (import.meta.env.DEV) {
           :class="['pony', { 'pony--playing': playing.has(role) }]"
           :style="{ '--pony-color': ponyColors[role] }"
           :target-id="`pony-band:${role}`"
-          :disabled="!canPlay"
+          :disabled="ponyDisabled(role)"
           :dwell-ms="session.settings.dwellMs"
           min-height="0"
           :pressed="playing.has(role)"
@@ -200,6 +327,44 @@ if (import.meta.env.DEV) {
 </template>
 
 <style scoped>
+.band-modes {
+  align-content: center;
+  block-size: calc(100dvh - var(--game-hud-clearance, 10.5rem));
+  box-sizing: border-box;
+  display: grid;
+  gap: clamp(1rem, 4vmin, 2.5rem);
+  inset-block-start: var(--game-hud-clearance, 10.5rem);
+  inset-inline: 0;
+  justify-items: center;
+  padding: clamp(1rem, 3vmin, 2rem);
+  position: absolute;
+  text-align: center;
+}
+
+.band-modes__cards {
+  display: grid;
+  gap: clamp(2rem, 7vw, 6rem);
+  grid-template-columns: repeat(2, min(34vw, 50dvh));
+}
+
+.band-modes__cards :deep(.dwell-button) {
+  border-radius: clamp(1rem, 3vmin, 2rem) !important;
+}
+
+.mode-card {
+  align-items: center;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+  padding: clamp(0.5rem, 2vmin, 1.25rem);
+}
+
+.mode-card img {
+  aspect-ratio: 1;
+  inline-size: 100%;
+  object-fit: contain;
+}
+
 .pony-band-shell {
   background: linear-gradient(180deg, #fff8ec 0%, #f3ecff 100%);
   block-size: 100vh;

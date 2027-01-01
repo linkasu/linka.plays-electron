@@ -35,6 +35,7 @@ export const gameMenuCovers = {
   "bells": { kind: "images", paths: ["words/bell.png"] },
   "new-year-balls": { kind: "images", paths: ["new-year-balls/pusya.jpg"] },
   "pony-band": { kind: "images", paths: ["pony-band/pop-lead.png"] },
+  "who-plays": { kind: "images", paths: ["pony-band/jazz-lead.png"] },
   "comb-pony": { kind: "images", paths: ["comb-pony/pony-2.png"] },
   "pony-wants": { kind: "images", paths: ["pony-wants/eat-wants.webp"] },
   "repeat-pony": { kind: "images", paths: ["pony-band/pop-sparkle.png"] },

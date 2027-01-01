@@ -103,6 +103,7 @@ import BrushTeethGame from "../games/brush-teeth/BrushTeethGame.vue";
 import FeedPonyGame from "../games/feed-pony/FeedPonyGame.vue";
 import PonyHousekeeperGame from "../games/pony-housekeeper/PonyHousekeeperGame.vue";
 import PonyBandGame from "../games/pony-band/PonyBandGame.vue";
+import WhoPlaysGame from "../games/who-plays/WhoPlaysGame.vue";
 import SandGardenGame from "../games/sand-garden/SandGardenGame.vue";
 import SandwichGame from "../games/sandwich/SandwichGame.vue";
 import ScalesGame from "../games/scales/ScalesGame.vue";
@@ -192,6 +193,7 @@ const gameComponentsById: Record<string, Component> = {
   "feed-pony": FeedPonyGame,
   "pony-housekeeper": PonyHousekeeperGame,
   "pony-band": PonyBandGame,
+  "who-plays": WhoPlaysGame,
   "sand-garden": SandGardenGame,
   "sea-shells": SeaShellsGame,
   "paper-lanterns": PaperLanternsGame,

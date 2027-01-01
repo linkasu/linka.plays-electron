@@ -148,3 +148,53 @@ export function ponyArtId(styleId: string, role: PonyRole) {
 export function conductorArtId(styleId: string) {
   return `pony-band/conductor-${styleId}`;
 }
+
+/** Latin key of an instrument name, for voice asset ids: «бас-гитара» → «bas-gitara». */
+const translit: Record<string, string> = {
+  а: "a",
+  б: "b",
+  в: "v",
+  г: "g",
+  д: "d",
+  е: "e",
+  ё: "e",
+  ж: "zh",
+  з: "z",
+  и: "i",
+  й: "y",
+  к: "k",
+  л: "l",
+  м: "m",
+  н: "n",
+  о: "o",
+  п: "p",
+  р: "r",
+  с: "s",
+  т: "t",
+  у: "u",
+  ф: "f",
+  х: "h",
+  ц: "ts",
+  ч: "ch",
+  ш: "sh",
+  щ: "sch",
+  ъ: "",
+  ы: "y",
+  ь: "",
+  э: "e",
+  ю: "yu",
+  я: "ya",
+};
+
+export function instrumentKey(name: string) {
+  return [...name.toLowerCase()]
+    .map((ch) => (ch in translit ? translit[ch] : /[a-z0-9]/.test(ch) ? ch : "-"))
+    .join("")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Conductor task: «Пусть играет труба.» for the instrument of `role` in `style`. */
+export function conductorTaskAssetId(style: PonyStyle, role: PonyRole) {
+  return `pony-band.task.${instrumentKey(style.instruments[role])}`;
+}
