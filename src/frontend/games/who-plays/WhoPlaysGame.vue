@@ -10,7 +10,7 @@ import { useGameTimers } from "../../composables/useGameTimers";
 import { gameArtSrc } from "../../core/gameArt";
 import { resolveMenuRoute } from "../../core/menuMode";
 import { createPonyBand } from "../pony-band/band";
-import { ponyArtId, ponyStyles, type PonyRole } from "../pony-band/model";
+import { ponyArtId, type PonyRole } from "../pony-band/model";
 import {
   allInstrumentNames,
   createWhoPlaysRound,
@@ -127,7 +127,7 @@ watch(soundEnabled, (value) => band.setMuted(!value), { immediate: true });
 
 onMounted(() => {
   voice.warm();
-  for (const style of ponyStyles) void band.preload(style);
+  void band.preload(round.value.style);
   voice.play("who-plays.prompt", 400);
   // The part starts after the spoken task, so they do not talk over each other.
   void listen(2400);

@@ -1,7 +1,7 @@
 // «Кто играет?» (docs/ideas/pony-games.md #6; owner's answers 01.01.2027 in
 // openspec/changes/05-who-plays): one part of «Пони-оркестр» plays alone; 2 ponies (first four
 // rounds), then 3, hold different instruments; find the one that plays. Only the sound is the
-// task; after a right answer the voice names the instrument. All six styles.
+// task; after a right answer the voice names the instrument. All styles of the orchestra.
 
 import {
   instrumentKey,
@@ -23,11 +23,18 @@ export type WhoPlaysRound = {
 
 /**
  * Parts that sound too much alike to tell apart by ear are never asked together: the rock
- * rhythm and lead guitars, the classic double bass and cello.
+ * rhythm and lead guitars, the classic double bass and cello, the country guitar and banjo, the
+ * samba drums with the cowbell or the steel drum, the reggae guitar and organ (both off the beat).
  */
 const lookAlike: Record<string, [PonyRole, PonyRole][]> = {
   rock: [["chords", "lead"]],
   classic: [["bass", "keys"]],
+  country: [["chords", "keys"]],
+  samba: [
+    ["beat", "sparkle"],
+    ["beat", "lead"],
+  ],
+  reggae: [["chords", "keys"]],
 };
 
 export function choiceCount(roundIndex: number) {
@@ -78,7 +85,7 @@ export function instrumentAssetId(name: string) {
   return `who-plays.is.${instrumentKey(name)}`;
 }
 
-/** Every instrument name used by the six styles. */
+/** Every instrument name used by the styles. */
 export function allInstrumentNames() {
   return [...new Set(ponyStyles.flatMap((s) => ponyRoles.map((r) => s.instruments[r])))];
 }
