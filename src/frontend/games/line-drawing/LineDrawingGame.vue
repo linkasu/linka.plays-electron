@@ -10,7 +10,7 @@ import { useGameSessionFor } from "../../composables/useGameSessionFor";
 import { useCanvasStage, useGameLoop } from "../../core/canvas";
 import { isCanvasControlBlocked } from "../../core/domGazeTargetCoordinator";
 import { resolveMenuRoute } from "../../core/menuMode";
-import { drawingCheckpoints, drawingLevelAt, drawingLevels } from "./model";
+import { drawingCheckpoints, pickDrawingLevels, segmentPoints } from "./model";
 
 type Point = { x: number; y: number };
 type TrailPoint = Point;
@@ -26,6 +26,8 @@ type DrawingDot = Point & {
 };
 
 const router = useRouter();
+// Simple shapes first, then pictures: different ones in every game.
+const levels = ref(pickDrawingLevels());
 const { pointer } = useGazePointer();
 const { canvasRef, context, width, height } = useCanvasStage();
 const {
@@ -40,7 +42,7 @@ const {
   recordSuccess,
   startSession,
 } = useGameSessionFor("line-drawing", {
-  maxSteps: drawingLevels.length,
+  maxSteps: levels.value.length,
   overrides: {
     preset: "gentle",
     dwellMs: 600,
@@ -60,7 +62,7 @@ const trail = reactive<TrailPoint[]>([]);
 const brush = reactive<Point>({ x: window.innerWidth * 0.5, y: window.innerHeight * 0.54 });
 const levelIndex = ref(0);
 const resultVisible = computed(() => session.status === "finished");
-const currentLevel = computed(() => drawingLevelAt(levelIndex.value));
+const currentLevel = computed(() => levels.value[levelIndex.value]);
 
 // Testers: «озвучить задание». Each level's task is said when it starts.
 function sayLevelTask(delayMs = 0) {
@@ -211,6 +213,7 @@ function resetDrawing() {
 }
 
 function resetAllLevels() {
+  levels.value = pickDrawingLevels();
   levelIndex.value = 0;
   resetDrawing();
 }
@@ -287,7 +290,7 @@ function completeDot(dot: DrawingDot, now: number) {
       points: dots.length,
     });
     cleanActive = true;
-    if (levelIndex.value >= drawingLevels.length - 1) finishDelayRemainingMs = cleanHoldMs + 300;
+    if (levelIndex.value >= levels.value.length - 1) finishDelayRemainingMs = cleanHoldMs + 300;
     else levelDelayRemainingMs = cleanHoldMs;
   }
 }
@@ -386,10 +389,8 @@ function drawGuide(ctx: CanvasRenderingContext2D) {
   dots.forEach((dot, index) => {
     if (index === 0) ctx.moveTo(dot.x, dot.y);
     else {
-      const previous = dots[index - 1];
-      const midX = (previous.x + dot.x) * 0.5;
-      const midY = (previous.y + dot.y) * 0.5;
-      ctx.quadraticCurveTo(midX, midY, dot.x, dot.y);
+      const bulge = currentLevel.value.bulges?.[index - 1];
+      for (const point of segmentPoints(dots[index - 1], dot, bulge)) ctx.lineTo(point.x, point.y);
     }
   });
   ctx.stroke();
@@ -412,10 +413,23 @@ function drawCleanFigure(ctx: CanvasRenderingContext2D) {
     const part = Math.min(1, drawn - (index - 1));
     if (part <= 0) break;
     const from = dots[index - 1];
-    const to = dots[index];
-    ctx.lineTo(from.x + (to.x - from.x) * part, from.y + (to.y - from.y) * part);
+    const bulge = currentLevel.value.bulges?.[index - 1];
+    for (const point of segmentPoints(from, dots[index], bulge, part)) ctx.lineTo(point.x, point.y);
   }
   ctx.stroke();
+  // Rays, a trunk, a window: they appear when the outline is ready.
+  if (cleanReveal >= 1 && currentLevel.value.details) {
+    const area = drawingArea();
+    ctx.beginPath();
+    for (const stroke of currentLevel.value.details)
+      stroke.forEach((point, index) => {
+        const x = area.left + area.width * point.x;
+        const y = area.top + area.height * point.y;
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+    ctx.stroke();
+  }
   ctx.restore();
 }
 
@@ -583,7 +597,7 @@ function drawLevelTitle(ctx: CanvasRenderingContext2D) {
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   ctx.fillText(
-    `Уровень ${levelIndex.value + 1}/${drawingLevels.length}: ${currentLevel.value.title}`,
+    `Уровень ${levelIndex.value + 1}/${levels.value.length}: ${currentLevel.value.title}`,
     x,
     y - fontSize * 0.35,
   );

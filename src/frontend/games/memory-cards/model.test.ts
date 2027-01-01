@@ -85,6 +85,10 @@ describe("createMemoryCardsRound", () => {
     expect(resolveGazeTarget(candidates, { x: 106, y: 50 })?.id).toBe("left");
   });
 
+  it("has forty different pictures", () => {
+    expect(new Set(memoryCardSources.map((source) => source.id)).size).toBe(40);
+  });
+
   it("uses word images that are available in packaged builds", () => {
     const packagedImageIds = new Set(wordImageManifest.map((item) => item.id));
 

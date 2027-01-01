@@ -17,6 +17,7 @@ import {
   tickStarrySkyPiano,
   warmStarrySkyPiano,
 } from "./audio";
+import { pickConstellations, starCount } from "./constellations";
 import { effectiveStarDwellMs as calculateEffectiveDwellMs } from "./model";
 
 type Point = { x: number; y: number };
@@ -46,116 +47,10 @@ type DustStar = Point & {
   twinkleSeed: number;
 };
 
-// Line geometry is adapted from d3-celestial constellations.lines.json.
-const constellationBlueprints = [
-  {
-    id: "ursa-major",
-    name: "Большая Медведица",
-    hue: 46,
-    label: { x: 50, y: 30 },
-    points: [
-      { x: 44.4, y: 43.6 },
-      { x: 1.1, y: 23.3 },
-      { x: 0, y: 46.4 },
-      { x: 31.4, y: 57.9 },
-      { x: 67.7, y: 48.2 },
-      { x: 85.7, y: 52.6 },
-      { x: 100, y: 76.7 },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [3, 0],
-      [0, 4],
-      [4, 5],
-      [5, 6],
-    ],
-  },
-  {
-    id: "cassiopeia",
-    name: "Кассиопея",
-    hue: 292,
-    label: { x: 52, y: 28 },
-    points: [
-      { x: 100, y: 22.8 },
-      { x: 72.8, y: 49 },
-      { x: 45.2, y: 45.3 },
-      { x: 29.8, y: 77.2 },
-      { x: 0, y: 57.3 },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [3, 4],
-    ],
-  },
-  {
-    id: "orion",
-    name: "Орион",
-    hue: 206,
-    label: { x: 50, y: 20 },
-    points: [
-      { x: 16.7, y: 21.6 },
-      { x: 46.5, y: 36.6 },
-      { x: 76.2, y: 32.4 },
-      { x: 83.3, y: 23.5 },
-      { x: 18.2, y: 8.2 },
-      { x: 26.3, y: 0.8 },
-      { x: 31.3, y: 0 },
-      { x: 53.3, y: 62.9 },
-      { x: 62, y: 69.4 },
-      { x: 36.1, y: 94.2 },
-      { x: 45.9, y: 71.2 },
-      { x: 68.9, y: 100 },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [0, 4],
-      [4, 5],
-      [5, 6],
-      [1, 7],
-      [7, 8],
-      [8, 2],
-      [9, 10],
-      [10, 7],
-      [8, 11],
-    ],
-  },
-  {
-    id: "cygnus",
-    name: "Лебедь",
-    hue: 226,
-    label: { x: 51, y: 28 },
-    points: [
-      { x: 93.4, y: 91.1 },
-      { x: 73.4, y: 76.3 },
-      { x: 55.4, y: 51.6 },
-      { x: 27.5, y: 32.4 },
-      { x: 16, y: 6.4 },
-      { x: 6.6, y: 0 },
-      { x: 69.8, y: 31.8 },
-      { x: 36, y: 72 },
-      { x: 16.8, y: 100 },
-    ],
-    links: [
-      [0, 1],
-      [1, 2],
-      [2, 3],
-      [3, 4],
-      [4, 5],
-      [6, 2],
-      [2, 7],
-      [7, 8],
-    ],
-  },
-] as const;
-
 const router = useRouter();
 const canvasRef = ref<HTMLCanvasElement>();
+/** Four of the eight constellations, different in every game. */
+let chosen = pickConstellations();
 const { pointer } = useGazePointer();
 const {
   session,
@@ -169,10 +64,7 @@ const {
   recordSuccess,
   startSession,
 } = useGameSessionFor("starry-sky", {
-  maxSteps: constellationBlueprints.reduce(
-    (sum, constellation) => sum + constellation.points.length,
-    0,
-  ),
+  maxSteps: starCount(chosen),
   overrides: {
     preset: "gentle",
     targetScale: 1.45,
@@ -229,7 +121,7 @@ function targetRadius() {
 function createConstellations() {
   const radius = targetRadius();
   constellations.splice(0);
-  for (const blueprint of constellationBlueprints) {
+  for (const blueprint of chosen) {
     constellations.push({
       id: blueprint.id,
       name: blueprint.name,
@@ -680,6 +572,8 @@ function tick(now: number) {
 }
 
 function restart() {
+  chosen = pickConstellations();
+  session.maxSteps = session.settings.maxSteps = starCount(chosen);
   startSession();
   resetConstellations();
 }
