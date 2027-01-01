@@ -14579,5 +14579,47 @@
     "text": "Пусть играет электропиано.",
     "voice": "jane",
     "path": "/audio/tts/pony-band/task-elektropiano.mp3"
+  },
+  {
+    "id": "line-drawing.level.boat",
+    "game": "line-drawing",
+    "text": "Нарисуй кораблик.",
+    "voice": "jane",
+    "path": "/audio/tts/line-drawing/level-boat.mp3"
+  },
+  {
+    "id": "line-drawing.level.cloud",
+    "game": "line-drawing",
+    "text": "Нарисуй облачко.",
+    "voice": "jane",
+    "path": "/audio/tts/line-drawing/level-cloud.mp3"
+  },
+  {
+    "id": "line-drawing.level.sunny",
+    "game": "line-drawing",
+    "text": "Нарисуй солнышко.",
+    "voice": "jane",
+    "path": "/audio/tts/line-drawing/level-sunny.mp3"
+  },
+  {
+    "id": "line-drawing.level.heart",
+    "game": "line-drawing",
+    "text": "Нарисуй сердечко.",
+    "voice": "jane",
+    "path": "/audio/tts/line-drawing/level-heart.mp3"
+  },
+  {
+    "id": "line-drawing.level.fir-tree",
+    "game": "line-drawing",
+    "text": "Нарисуй ёлочку.",
+    "voice": "jane",
+    "path": "/audio/tts/line-drawing/level-fir-tree.mp3"
+  },
+  {
+    "id": "line-drawing.level.rocket",
+    "game": "line-drawing",
+    "text": "Нарисуй ракету.",
+    "voice": "jane",
+    "path": "/audio/tts/line-drawing/level-rocket.mp3"
   }
 ]

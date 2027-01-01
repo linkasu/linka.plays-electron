@@ -9,7 +9,15 @@ export type DrawingLevel = {
   prompt: string;
   points: DrawingTemplatePoint[];
   closed?: boolean;
+  /** Per segment: how far it curves outwards, as a share of its length. Straight when absent. */
+  bulges?: number[];
+  /** Strokes added to the finished drawing (sun rays, a tree trunk); nothing to look at. */
+  details?: DrawingTemplatePoint[][];
 };
+
+/** A game is four simple shapes, then four random pictures of the rest. */
+export const simpleLevelCount = 4;
+export const pictureLevelCount = 4;
 
 export const drawingLevels: DrawingLevel[] = [
   {
@@ -122,14 +130,189 @@ export const drawingLevels: DrawingLevel[] = [
       { x: 0.26, y: 0.62 },
     ],
   },
+  {
+    id: "boat",
+    title: "Кораблик",
+    prompt: "Нарисуй кораблик.",
+    closed: true,
+    points: [
+      { x: 0.46, y: 0.1 },
+      { x: 0.88, y: 0.56 },
+      { x: 0.72, y: 0.88 },
+      { x: 0.26, y: 0.88 },
+      { x: 0.1, y: 0.56 },
+      { x: 0.46, y: 0.56 },
+    ],
+    details: [
+      [
+        { x: 0.46, y: 0.1 },
+        { x: 0.22, y: 0.56 },
+      ],
+    ],
+  },
+  {
+    id: "cloud",
+    title: "Облачко",
+    prompt: "Нарисуй облачко.",
+    closed: true,
+    points: [
+      { x: 0.2, y: 0.78 },
+      { x: 0.18, y: 0.42 },
+      { x: 0.44, y: 0.2 },
+      { x: 0.72, y: 0.3 },
+      { x: 0.84, y: 0.78 },
+    ],
+    bulges: [0.45, 0.35, 0.35, 0.4, 0],
+  },
+  {
+    id: "sunny",
+    title: "Солнышко",
+    prompt: "Нарисуй солнышко.",
+    closed: true,
+    points: [
+      { x: 0.5, y: 0.24 },
+      { x: 0.66, y: 0.5 },
+      { x: 0.5, y: 0.76 },
+      { x: 0.34, y: 0.5 },
+    ],
+    bulges: [0.25, 0.25, 0.25, 0.25],
+    details: [
+      [
+        { x: 0.5, y: 0.14 },
+        { x: 0.5, y: 0.02 },
+      ],
+      [
+        { x: 0.69, y: 0.24 },
+        { x: 0.77, y: 0.13 },
+      ],
+      [
+        { x: 0.74, y: 0.5 },
+        { x: 0.86, y: 0.5 },
+      ],
+      [
+        { x: 0.69, y: 0.76 },
+        { x: 0.77, y: 0.87 },
+      ],
+      [
+        { x: 0.5, y: 0.86 },
+        { x: 0.5, y: 0.98 },
+      ],
+      [
+        { x: 0.31, y: 0.76 },
+        { x: 0.23, y: 0.87 },
+      ],
+      [
+        { x: 0.26, y: 0.5 },
+        { x: 0.14, y: 0.5 },
+      ],
+      [
+        { x: 0.31, y: 0.24 },
+        { x: 0.23, y: 0.13 },
+      ],
+    ],
+  },
+  {
+    id: "heart",
+    title: "Сердечко",
+    prompt: "Нарисуй сердечко.",
+    closed: true,
+    points: [
+      { x: 0.5, y: 0.32 },
+      { x: 0.78, y: 0.36 },
+      { x: 0.5, y: 0.88 },
+      { x: 0.22, y: 0.36 },
+    ],
+    bulges: [0.55, 0.12, 0.12, 0.55],
+  },
+  {
+    id: "fir-tree",
+    title: "Ёлочка",
+    prompt: "Нарисуй ёлочку.",
+    closed: true,
+    points: [
+      { x: 0.5, y: 0.06 },
+      { x: 0.8, y: 0.46 },
+      { x: 0.6, y: 0.46 },
+      { x: 0.88, y: 0.84 },
+      { x: 0.12, y: 0.84 },
+      { x: 0.4, y: 0.46 },
+      { x: 0.2, y: 0.46 },
+    ],
+    details: [
+      [
+        { x: 0.46, y: 0.84 },
+        { x: 0.46, y: 0.97 },
+        { x: 0.54, y: 0.97 },
+        { x: 0.54, y: 0.84 },
+      ],
+    ],
+  },
+  {
+    id: "rocket",
+    title: "Ракета",
+    prompt: "Нарисуй ракету.",
+    closed: true,
+    points: [
+      { x: 0.5, y: 0.04 },
+      { x: 0.66, y: 0.42 },
+      { x: 0.84, y: 0.88 },
+      { x: 0.5, y: 0.7 },
+      { x: 0.16, y: 0.88 },
+      { x: 0.34, y: 0.42 },
+    ],
+    bulges: [0.08, 0, 0, 0, 0, 0.08],
+    details: [
+      [
+        { x: 0.45, y: 0.36 },
+        { x: 0.55, y: 0.36 },
+        { x: 0.55, y: 0.52 },
+        { x: 0.45, y: 0.52 },
+        { x: 0.45, y: 0.36 },
+      ],
+    ],
+  },
 ];
 
-export function wrapDrawingLevelIndex(index: number) {
-  return ((index % drawingLevels.length) + drawingLevels.length) % drawingLevels.length;
+export function pickDrawingLevels(random = Math.random): DrawingLevel[] {
+  const pictures = drawingLevels.slice(simpleLevelCount);
+  for (let i = pictures.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [pictures[i], pictures[j]] = [pictures[j], pictures[i]];
+  }
+  return [...drawingLevels.slice(0, simpleLevelCount), ...pictures.slice(0, pictureLevelCount)];
 }
 
-export function drawingLevelAt(index: number) {
-  return drawingLevels[wrapDrawingLevelIndex(index)];
+/**
+ * Control point of the quadratic curve from `from` to `to`, in pixels. Pictures go clockwise, so
+ * outwards is to the left of the movement (screen y points down).
+ */
+export function segmentControl(
+  from: DrawingTemplatePoint,
+  to: DrawingTemplatePoint,
+  bulge = 0,
+): DrawingTemplatePoint {
+  return {
+    x: (from.x + to.x) / 2 + (to.y - from.y) * bulge * 2,
+    y: (from.y + to.y) / 2 - (to.x - from.x) * bulge * 2,
+  };
+}
+
+/** The curve from its start to `part` (0…1) as short straight steps. */
+export function segmentPoints(
+  from: DrawingTemplatePoint,
+  to: DrawingTemplatePoint,
+  bulge = 0,
+  part = 1,
+): DrawingTemplatePoint[] {
+  const control = segmentControl(from, to, bulge);
+  const steps = bulge ? 16 : 1;
+  return Array.from({ length: steps }, (_, index) => {
+    const t = ((index + 1) / steps) * part;
+    return {
+      x: (1 - t) ** 2 * from.x + 2 * (1 - t) * t * control.x + t ** 2 * to.x,
+      y: (1 - t) ** 2 * from.y + 2 * (1 - t) * t * control.y + t ** 2 * to.y,
+    };
+  });
 }
 
 export function drawingCheckpoints(level: DrawingLevel) {

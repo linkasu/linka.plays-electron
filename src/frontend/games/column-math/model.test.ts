@@ -50,6 +50,13 @@ describe("column-math", () => {
     }
   });
 
+  it("gives every level sixteen different problems", () => {
+    for (const level of levels) {
+      const keys = level.problems.map(({ a, b }) => [a, b].sort().join(":"));
+      expect(new Set(keys).size, level.id).toBe(16);
+    }
+  });
+
   it("does not repeat a problem within a round", () => {
     for (const level of levels) {
       const round = roundProblems(level);
