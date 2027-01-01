@@ -14208,5 +14208,376 @@
     "text": "Выбери новый танец.",
     "voice": "jane",
     "path": "/audio/tts/pony-dance/combo-next.mp3"
+  },
+  {
+    "id": "who-plays.prompt",
+    "game": "who-plays",
+    "text": "Послушай. Кто играет?",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/prompt.mp3"
+  },
+  {
+    "id": "who-plays.mistake",
+    "game": "who-plays",
+    "text": "Попробуй ещё раз.",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/mistake.mp3"
+  },
+  {
+    "id": "pony-band.mode-choice",
+    "game": "pony-band",
+    "text": "Как будем играть?",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/mode-choice.mp3"
+  },
+  {
+    "id": "pony-band.task-mistake",
+    "game": "pony-band",
+    "text": "Попробуй ещё раз.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-mistake.mp3"
+  },
+  {
+    "id": "pony-band.task-done",
+    "game": "pony-band",
+    "text": "Играет весь оркестр!",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-done.mp3"
+  },
+  {
+    "id": "who-plays.is.barabany",
+    "game": "who-plays",
+    "text": "Это барабаны!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-barabany.mp3"
+  },
+  {
+    "id": "pony-band.task.barabany",
+    "game": "pony-band",
+    "text": "Пусть играют барабаны.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-barabany.mp3"
+  },
+  {
+    "id": "who-plays.is.bas-gitara",
+    "game": "who-plays",
+    "text": "Это бас-гитара!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-bas-gitara.mp3"
+  },
+  {
+    "id": "pony-band.task.bas-gitara",
+    "game": "pony-band",
+    "text": "Пусть играет бас-гитара.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-bas-gitara.mp3"
+  },
+  {
+    "id": "who-plays.is.gitara",
+    "game": "who-plays",
+    "text": "Это гитара!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-gitara.mp3"
+  },
+  {
+    "id": "pony-band.task.gitara",
+    "game": "pony-band",
+    "text": "Пусть играет гитара.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-gitara.mp3"
+  },
+  {
+    "id": "who-plays.is.klavishi",
+    "game": "who-plays",
+    "text": "Это клавиши!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-klavishi.mp3"
+  },
+  {
+    "id": "pony-band.task.klavishi",
+    "game": "pony-band",
+    "text": "Пусть играют клавиши.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-klavishi.mp3"
+  },
+  {
+    "id": "who-plays.is.saksofon",
+    "game": "who-plays",
+    "text": "Это саксофон!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-saksofon.mp3"
+  },
+  {
+    "id": "pony-band.task.saksofon",
+    "game": "pony-band",
+    "text": "Пусть играет саксофон.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-saksofon.mp3"
+  },
+  {
+    "id": "who-plays.is.kolokolchiki",
+    "game": "who-plays",
+    "text": "Это колокольчики!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-kolokolchiki.mp3"
+  },
+  {
+    "id": "pony-band.task.kolokolchiki",
+    "game": "pony-band",
+    "text": "Пусть играют колокольчики.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-kolokolchiki.mp3"
+  },
+  {
+    "id": "who-plays.is.elektrogitara",
+    "game": "who-plays",
+    "text": "Это электрогитара!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-elektrogitara.mp3"
+  },
+  {
+    "id": "pony-band.task.elektrogitara",
+    "game": "pony-band",
+    "text": "Пусть играет электрогитара.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-elektrogitara.mp3"
+  },
+  {
+    "id": "who-plays.is.organ",
+    "game": "who-plays",
+    "text": "Это орган!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-organ.mp3"
+  },
+  {
+    "id": "pony-band.task.organ",
+    "game": "pony-band",
+    "text": "Пусть играет орган.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-organ.mp3"
+  },
+  {
+    "id": "who-plays.is.solo-gitara",
+    "game": "who-plays",
+    "text": "Это соло-гитара!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-solo-gitara.mp3"
+  },
+  {
+    "id": "pony-band.task.solo-gitara",
+    "game": "pony-band",
+    "text": "Пусть играет соло-гитара.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-solo-gitara.mp3"
+  },
+  {
+    "id": "who-plays.is.buben",
+    "game": "who-plays",
+    "text": "Это бубен!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-buben.mp3"
+  },
+  {
+    "id": "pony-band.task.buben",
+    "game": "pony-band",
+    "text": "Пусть играет бубен.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-buben.mp3"
+  },
+  {
+    "id": "who-plays.is.litavry",
+    "game": "who-plays",
+    "text": "Это литавры!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-litavry.mp3"
+  },
+  {
+    "id": "pony-band.task.litavry",
+    "game": "pony-band",
+    "text": "Пусть играют литавры.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-litavry.mp3"
+  },
+  {
+    "id": "who-plays.is.kontrabas",
+    "game": "who-plays",
+    "text": "Это контрабас!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-kontrabas.mp3"
+  },
+  {
+    "id": "pony-band.task.kontrabas",
+    "game": "pony-band",
+    "text": "Пусть играет контрабас.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-kontrabas.mp3"
+  },
+  {
+    "id": "who-plays.is.arfa",
+    "game": "who-plays",
+    "text": "Это арфа!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-arfa.mp3"
+  },
+  {
+    "id": "pony-band.task.arfa",
+    "game": "pony-band",
+    "text": "Пусть играет арфа.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-arfa.mp3"
+  },
+  {
+    "id": "who-plays.is.violonchel",
+    "game": "who-plays",
+    "text": "Это виолончель!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-violonchel.mp3"
+  },
+  {
+    "id": "pony-band.task.violonchel",
+    "game": "pony-band",
+    "text": "Пусть играет виолончель.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-violonchel.mp3"
+  },
+  {
+    "id": "who-plays.is.skripka",
+    "game": "who-plays",
+    "text": "Это скрипка!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-skripka.mp3"
+  },
+  {
+    "id": "pony-band.task.skripka",
+    "game": "pony-band",
+    "text": "Пусть играет скрипка.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-skripka.mp3"
+  },
+  {
+    "id": "who-plays.is.fleyta",
+    "game": "who-plays",
+    "text": "Это флейта!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-fleyta.mp3"
+  },
+  {
+    "id": "pony-band.task.fleyta",
+    "game": "pony-band",
+    "text": "Пусть играет флейта.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-fleyta.mp3"
+  },
+  {
+    "id": "who-plays.is.pianino",
+    "game": "who-plays",
+    "text": "Это пианино!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-pianino.mp3"
+  },
+  {
+    "id": "pony-band.task.pianino",
+    "game": "pony-band",
+    "text": "Пусть играет пианино.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-pianino.mp3"
+  },
+  {
+    "id": "who-plays.is.truba",
+    "game": "who-plays",
+    "text": "Это труба!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-truba.mp3"
+  },
+  {
+    "id": "pony-band.task.truba",
+    "game": "pony-band",
+    "text": "Пусть играет труба.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-truba.mp3"
+  },
+  {
+    "id": "who-plays.is.vibrafon",
+    "game": "who-plays",
+    "text": "Это вибрафон!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-vibrafon.mp3"
+  },
+  {
+    "id": "pony-band.task.vibrafon",
+    "game": "pony-band",
+    "text": "Пусть играет вибрафон.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-vibrafon.mp3"
+  },
+  {
+    "id": "who-plays.is.marakasy",
+    "game": "who-plays",
+    "text": "Это маракасы!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-marakasy.mp3"
+  },
+  {
+    "id": "pony-band.task.marakasy",
+    "game": "pony-band",
+    "text": "Пусть играют маракасы.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-marakasy.mp3"
+  },
+  {
+    "id": "who-plays.is.klarnet",
+    "game": "who-plays",
+    "text": "Это кларнет!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-klarnet.mp3"
+  },
+  {
+    "id": "pony-band.task.klarnet",
+    "game": "pony-band",
+    "text": "Пусть играет кларнет.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-klarnet.mp3"
+  },
+  {
+    "id": "who-plays.is.muzykalnaya-shkatulka",
+    "game": "who-plays",
+    "text": "Это музыкальная шкатулка!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-muzykalnaya-shkatulka.mp3"
+  },
+  {
+    "id": "pony-band.task.muzykalnaya-shkatulka",
+    "game": "pony-band",
+    "text": "Пусть играет музыкальная шкатулка.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-muzykalnaya-shkatulka.mp3"
+  },
+  {
+    "id": "who-plays.is.trombon",
+    "game": "who-plays",
+    "text": "Это тромбон!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-trombon.mp3"
+  },
+  {
+    "id": "pony-band.task.trombon",
+    "game": "pony-band",
+    "text": "Пусть играет тромбон.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-trombon.mp3"
+  },
+  {
+    "id": "who-plays.is.elektropiano",
+    "game": "who-plays",
+    "text": "Это электропиано!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-elektropiano.mp3"
+  },
+  {
+    "id": "pony-band.task.elektropiano",
+    "game": "pony-band",
+    "text": "Пусть играет электропиано.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-elektropiano.mp3"
   }
 ]

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import ttsAssets from "../../data/ttsAssets.json";
 import {
   beatSeconds,
+  conductorTaskAssetId,
   joinTime,
   loopOffset,
   loopSeconds,
@@ -75,5 +76,15 @@ describe("pony band", () => {
     const ids = new Set(ttsAssets.map((asset) => asset.id));
     expect(ids.has("pony-band.prompt")).toBe(true);
     expect(ids.has("pony-band.rules")).toBe(true);
+  });
+
+  it("conductor task: a voiced task for every instrument of every style", () => {
+    const ids = new Set(ttsAssets.map((asset) => asset.id));
+    for (const style of ponyStyles)
+      for (const role of ponyRoles)
+        expect(ids.has(conductorTaskAssetId(style, role)), `${style.id}/${role}`).toBe(true);
+    expect(conductorTaskAssetId(ponyStyles[0], "lead")).toBe("pony-band.task.saksofon");
+    for (const id of ["pony-band.mode-choice", "pony-band.task-mistake", "pony-band.task-done"])
+      expect(ids.has(id), id).toBe(true);
   });
 });
