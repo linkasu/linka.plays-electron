@@ -15,10 +15,10 @@ import {
   beatSeconds,
   conductorArtId,
   conductorTaskAssetId,
-  nextStyleIndex,
   ponyArtId,
   ponyRoles,
-  ponyStyles,
+  ponySong,
+  ponySongCount,
   type PonyRole,
 } from "./model";
 
@@ -86,8 +86,9 @@ const taskIndex = ref(0);
 const expected = computed(() => taskOrder.value[taskIndex.value]);
 const taskDone = computed(() => mode.value === "task" && taskIndex.value >= taskOrder.value.length);
 
-const styleIndex = ref(0);
-const style = computed(() => ponyStyles[styleIndex.value]);
+// The conductor goes through all styles, then through them again with the second melodies.
+const songTurn = ref(0);
+const style = computed(() => ponySong(songTurn.value));
 const playing = reactive(new Set<PonyRole>());
 const resultVisible = computed(() => session.status === "finished");
 const canPlay = computed(() => session.status === "running");
@@ -108,7 +109,7 @@ function togglePony(role: PonyRole) {
 
 function changeStyle() {
   if (!canPlay.value) return;
-  styleIndex.value = nextStyleIndex(styleIndex.value);
+  songTurn.value = (songTurn.value + 1) % ponySongCount;
   recordEvent("target-click", { targetId: "pony-band:conductor", style: style.value.id });
   void band.setStyle(style.value);
   // The instruments are different in the new costume: say the task again.

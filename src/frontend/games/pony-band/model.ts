@@ -10,6 +10,8 @@ export type PonyRole = (typeof ponyRoles)[number];
 
 export type PonyStyle = {
   id: string;
+  /** Folder of the loops when it is not `id`: the second melody of a style. */
+  musicId?: string;
   title: string;
   bpm: number;
   beatsPerBar: number;
@@ -109,7 +111,97 @@ export const ponyStyles: PonyStyle[] = [
       sparkle: "электропиано",
     },
   },
+  {
+    id: "country",
+    title: "Кантри",
+    bpm: 120,
+    beatsPerBar: 4,
+    bars: 8,
+    instruments: {
+      beat: "барабаны",
+      bass: "контрабас",
+      chords: "гитара",
+      keys: "банджо",
+      lead: "скрипка",
+      sparkle: "губная гармошка",
+    },
+  },
+  {
+    id: "folk",
+    title: "Народная",
+    bpm: 125,
+    beatsPerBar: 4,
+    bars: 8,
+    instruments: {
+      beat: "бубен",
+      bass: "контрабас",
+      chords: "гармонь",
+      keys: "балалайка",
+      lead: "дудочка",
+      sparkle: "ксилофон",
+    },
+  },
+  {
+    id: "samba",
+    title: "Самба",
+    bpm: 100,
+    beatsPerBar: 4,
+    bars: 8,
+    instruments: {
+      beat: "барабаны",
+      bass: "контрабас",
+      chords: "гитара",
+      keys: "пианино",
+      lead: "стальной барабан",
+      sparkle: "ковбелл",
+    },
+  },
+  {
+    id: "reggae",
+    title: "Регги",
+    bpm: 75,
+    beatsPerBar: 4,
+    bars: 4,
+    instruments: {
+      beat: "барабаны",
+      bass: "бас-гитара",
+      chords: "электрогитара",
+      keys: "орган",
+      lead: "губная гармошка",
+      sparkle: "ксилофон",
+    },
+  },
 ];
+
+/** The second melody of every style: same ponies and instruments, other music. */
+const secondMelodies: Record<string, Pick<PonyStyle, "bpm" | "beatsPerBar">> = {
+  pop: { bpm: 100, beatsPerBar: 4 },
+  rock: { bpm: 120, beatsPerBar: 4 },
+  classic: { bpm: 120, beatsPerBar: 3 },
+  jazz: { bpm: 100, beatsPerBar: 4 },
+  lullaby: { bpm: 80, beatsPerBar: 3 },
+  disco: { bpm: 125, beatsPerBar: 4 },
+  country: { bpm: 100, beatsPerBar: 4 },
+  folk: { bpm: 100, beatsPerBar: 4 },
+  samba: { bpm: 120, beatsPerBar: 4 },
+  reggae: { bpm: 80, beatsPerBar: 4 },
+};
+
+export const ponySongCount = ponyStyles.length * 2;
+
+/**
+ * The song after `turn` looks at the conductor: all styles with their first melody, then the same
+ * styles with the second one, then the first again.
+ */
+export function ponySong(turn: number): PonyStyle {
+  const style = ponyStyles[turn % ponyStyles.length];
+  if (turn % ponySongCount < ponyStyles.length) return style;
+  return { ...style, ...secondMelodies[style.id], musicId: `${style.id}-2` };
+}
+
+export function songMusicId(song: PonyStyle) {
+  return song.musicId ?? song.id;
+}
 
 export function beatSeconds(style: PonyStyle) {
   return 60 / style.bpm;
@@ -133,12 +225,8 @@ export function loopOffset(elapsed: number, loop: number) {
   return ((elapsed % loop) + loop) % loop;
 }
 
-export function nextStyleIndex(index: number) {
-  return (index + 1) % ponyStyles.length;
-}
-
-export function ponyMusicPath(styleId: string, role: PonyRole) {
-  return `audio/music/pony-band/${styleId}/${role}.ogg`;
+export function ponyMusicPath(musicId: string, role: PonyRole) {
+  return `audio/music/pony-band/${musicId}/${role}.ogg`;
 }
 
 export function ponyArtId(styleId: string, role: PonyRole) {

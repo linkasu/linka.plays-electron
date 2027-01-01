@@ -14579,5 +14579,117 @@
     "text": "Пусть играет электропиано.",
     "voice": "jane",
     "path": "/audio/tts/pony-band/task-elektropiano.mp3"
+  },
+  {
+    "id": "who-plays.is.bandzho",
+    "game": "who-plays",
+    "text": "Это банджо!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-bandzho.mp3"
+  },
+  {
+    "id": "pony-band.task.bandzho",
+    "game": "pony-band",
+    "text": "Пусть играет банджо.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-bandzho.mp3"
+  },
+  {
+    "id": "who-plays.is.gubnaya-garmoshka",
+    "game": "who-plays",
+    "text": "Это губная гармошка!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-gubnaya-garmoshka.mp3"
+  },
+  {
+    "id": "pony-band.task.gubnaya-garmoshka",
+    "game": "pony-band",
+    "text": "Пусть играет губная гармошка.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-gubnaya-garmoshka.mp3"
+  },
+  {
+    "id": "who-plays.is.garmon",
+    "game": "who-plays",
+    "text": "Это гармонь!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-garmon.mp3"
+  },
+  {
+    "id": "pony-band.task.garmon",
+    "game": "pony-band",
+    "text": "Пусть играет гармонь.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-garmon.mp3"
+  },
+  {
+    "id": "who-plays.is.balalayka",
+    "game": "who-plays",
+    "text": "Это балалайка!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-balalayka.mp3"
+  },
+  {
+    "id": "pony-band.task.balalayka",
+    "game": "pony-band",
+    "text": "Пусть играет балалайка.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-balalayka.mp3"
+  },
+  {
+    "id": "who-plays.is.dudochka",
+    "game": "who-plays",
+    "text": "Это дудочка!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-dudochka.mp3"
+  },
+  {
+    "id": "pony-band.task.dudochka",
+    "game": "pony-band",
+    "text": "Пусть играет дудочка.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-dudochka.mp3"
+  },
+  {
+    "id": "who-plays.is.ksilofon",
+    "game": "who-plays",
+    "text": "Это ксилофон!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-ksilofon.mp3"
+  },
+  {
+    "id": "pony-band.task.ksilofon",
+    "game": "pony-band",
+    "text": "Пусть играет ксилофон.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-ksilofon.mp3"
+  },
+  {
+    "id": "who-plays.is.stalnoy-baraban",
+    "game": "who-plays",
+    "text": "Это стальной барабан!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-stalnoy-baraban.mp3"
+  },
+  {
+    "id": "pony-band.task.stalnoy-baraban",
+    "game": "pony-band",
+    "text": "Пусть играет стальной барабан.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-stalnoy-baraban.mp3"
+  },
+  {
+    "id": "who-plays.is.kovbell",
+    "game": "who-plays",
+    "text": "Это ковбелл!",
+    "voice": "jane",
+    "path": "/audio/tts/who-plays/is-kovbell.mp3"
+  },
+  {
+    "id": "pony-band.task.kovbell",
+    "game": "pony-band",
+    "text": "Пусть играет ковбелл.",
+    "voice": "jane",
+    "path": "/audio/tts/pony-band/task-kovbell.mp3"
   }
 ]

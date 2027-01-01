@@ -6,6 +6,7 @@ import {
   loopSeconds,
   ponyMusicPath,
   ponyRoles,
+  songMusicId,
   type PonyRole,
   type PonyStyle,
 } from "./model";
@@ -60,22 +61,24 @@ export function createPonyBand(initialStyle: PonyStyle) {
   }
 
   function load(target: PonyStyle) {
-    let pending = loaded.get(target.id);
+    const musicId = songMusicId(target);
+    let pending = loaded.get(musicId);
     if (!pending) {
       const ctx = ensureContext();
       if (!ctx) return Promise.reject(new Error("Web Audio is not available"));
       pending = Promise.all(
         ponyRoles.map(async (role) => {
-          const response = await fetch(resolvePublicAssetUrl(ponyMusicPath(target.id, role)));
-          if (!response.ok) throw new Error(`Нет музыки ${target.id}/${role}`);
+          const response = await fetch(resolvePublicAssetUrl(ponyMusicPath(musicId, role)));
+          if (!response.ok) throw new Error(`Нет музыки ${musicId}/${role}`);
           const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
           return [role, buffer] as const;
         }),
       ).then((entries) => new Map(entries));
-      pending.catch(() => loaded.delete(target.id));
-      loaded.set(target.id, pending);
+      pending.catch(() => loaded.delete(musicId));
+      loaded.set(musicId, pending);
       // Decoded loops are large: keep only the playing style and the one being loaded.
-      for (const id of loaded.keys()) if (id !== target.id && id !== style.id) loaded.delete(id);
+      for (const id of loaded.keys())
+        if (id !== musicId && id !== songMusicId(style)) loaded.delete(id);
     }
     return pending;
   }

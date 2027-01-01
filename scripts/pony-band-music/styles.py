@@ -401,7 +401,356 @@ DISCO = {
     ],
 }
 
-STYLES = [POP, ROCK, CLASSIC, JAZZ, LULLABY, DISCO]
+RIM, LOW_CONGA, HIGH_CONGA = 37, 64, 63
+
+
+def chord(name, bass, low, mid, high):
+    """Аккорд по имени: бас и обращения не ниже заданных нот."""
+    minor = name.endswith("m")
+    root = NOTE[name.rstrip("m")]
+    tones = [root, (root + (3 if minor else 4)) % 12, (root + 7) % 12]
+
+    def voicing(floor, count=3):
+        return [p for p in range(floor, floor + 40) if p % 12 in tones][:count]
+
+    b = next(p for p in range(bass, bass + 12) if p % 12 == root)
+    return {"root": b, "fifth": b + 7 if b + 7 < bass + 15 else b - 5, "low": voicing(low, 4), "mid": voicing(mid), "high": voicing(high)}
+
+
+def chords(names, bass=31, low=48, mid=60, high=76):
+    return [chord(x, bass, low, mid, high) for x in names.split()]
+
+
+def two_beat(length, strong=98, weak=84):
+    return lambda bar, c: [(0, c["root"], length, strong), (8, c["fifth"], length, weak)]
+
+
+def offbeat(key, steps, length, v):
+    return held(key, [(s, length, v) for s in steps])
+
+
+# ---------------------------------------------------------------- Кантри
+def country_beat(bar, c):
+    hits = [(s, KICK, 1, 100) for s in (0, 8)] + [(s, SNARE, 1, 84) for s in (4, 12)]
+    hits += [(s, HAT, 1, 62 if s % 4 == 2 else 46) for s in range(0, 16, 2)]
+    if bar == 7:
+        hits += [(s, SNARE, 1, v) for s, v in ((13, 60), (14, 72), (15, 84))]
+    return hits
+
+
+COUNTRY = {
+    "id": "country", "title": "Кантри", "bpm": 120, "bars": 8,
+    "chords": chords("G C G D G C D G"),
+    "parts": [
+        {"name": "beat", "channel": 9, "bar": country_beat},
+        {"name": "bass", "program": 32, "bar": two_beat(5)},
+        {"name": "chords", "program": 25, "bar": offbeat("low", (4, 12), 2.5, 76)},
+        {"name": "keys", "program": 105, "bar": arp("low", [0, 2, 3, 1, 2, 3, 1, 2], 2, 2, 76, 62)},  # банджо
+        {"name": "lead", "program": 110, "bar": melody([  # скрипка-фиддл
+            "0 D5 2, 2 E5 2, 4 G5 4, 8 B5 4, 12 A5 2, 14 G5 2",
+            "0 E5 4, 4 G5 2, 6 E5 2, 8 C5 8",
+            "0 B4 2, 2 D5 2, 4 G5 4, 8 D5 4, 12 B4 4",
+            "0 A4 4, 4 D5 2, 6 E5 2, 8 F#5 8",
+            "0 G5 4, 4 B5 2, 6 A5 2, 8 G5 4, 12 D5 4",
+            "0 C5 2, 2 E5 2, 4 G5 4, 8 E5 4, 12 C5 4",
+            "0 D5 2, 2 F#5 2, 4 A5 4, 8 F#5 2, 10 E5 2, 12 D5 4",
+            "0 B4 2, 2 D5 2, 4 G5 12",
+        ], 90)},
+        {"name": "sparkle", "program": 22, "bar": held("high", [(0, 6, 60), (10, 4, 52)])},  # губная гармошка
+    ],
+}
+
+# ---------------------------------------------------------------- Народная
+FOLK_CHORDS = chords("Am Dm E Am Am Dm E Am")
+
+
+def folk_beat(bar, c):
+    # Один бубен: на картинке у пони только он.
+    hits = [(s, TAMBOURINE, 1, 96 if s % 8 == 0 else 84 if s % 8 == 4 else 54) for s in (0, 2, 4, 6, 8, 10, 12, 14)]
+    return hits + ([(s, TAMBOURINE, 1, 62) for s in (13, 15)] if bar % 4 == 3 else [])
+
+
+FOLK = {
+    "id": "folk", "title": "Народная", "bpm": 125, "bars": 8,
+    "chords": FOLK_CHORDS,
+    "parts": [
+        {"name": "beat", "channel": 9, "bar": folk_beat},
+        {"name": "bass", "program": 32, "bar": two_beat(4)},
+        {"name": "chords", "program": 21, "bar": offbeat("mid", (4, 12), 2.5, 76)},  # гармонь
+        {"name": "keys", "program": 24, "bar": arp("low", [1, 1, 2, 2, 3, 3, 2, 2], 2, 1.6, 82, 64)},  # балалайка (похожий звук)
+        {"name": "lead", "program": 74, "bar": melody([  # дудочка
+            "0 A4 2, 2 C5 2, 4 E5 4, 8 E5 2, 10 D5 2, 12 C5 4",
+            "0 D5 4, 4 F5 2, 6 E5 2, 8 D5 8",
+            "0 E5 2, 2 D5 2, 4 B4 4, 8 G#4 4, 12 B4 4",
+            "0 C5 2, 2 B4 2, 4 A4 12",
+            "0 A5 4, 4 E5 2, 6 C5 2, 8 E5 4, 12 A5 4",
+            "0 F5 2, 2 E5 2, 4 D5 4, 8 F5 4, 12 A5 4",
+            "0 G#5 4, 4 E5 2, 6 D5 2, 8 B4 2, 10 D5 2, 12 E5 4",
+            "0 C5 2, 2 B4 2, 4 A4 4, 8 A4 8",
+        ], 90)},
+        {"name": "sparkle", "program": 13, "bar": arp("high", [2, 1, 0, 1], 4, 2, 66, 54)},  # ложки-ксилофон
+    ],
+}
+
+
+# ---------------------------------------------------------------- Самба
+def samba_beat(bar, c):
+    hits = [(s, KICK, 1, v) for s, v in ((0, 84), (3, 56), (4, 92), (7, 56), (8, 84), (11, 56), (12, 92), (15, 56))]
+    hits += [(s, MARACAS, 1, 72 if s % 4 == 0 else 44) for s in range(16)]
+    return hits + [(s, LOW_CONGA if s in (4, 12) else HIGH_CONGA, 1, 80) for s in (2, 4, 7, 10, 12, 15)]
+
+
+SAMBA = {
+    "id": "samba", "title": "Самба", "bpm": 100, "bars": 8,
+    "chords": chords("C Am Dm G C Am F G"),
+    "parts": [
+        {"name": "beat", "channel": 9, "bar": samba_beat},
+        {"name": "bass", "program": 32, "bar": lambda bar, c: [(0, c["root"], 3, 96), (3, c["fifth"], 1, 74), (4, c["fifth"], 3.5, 88),
+                                                              (8, c["root"], 3, 92), (11, c["fifth"], 1, 74), (12, c["fifth"], 3.5, 86)]},
+        {"name": "chords", "program": 24, "bar": offbeat("low", (0, 3, 6, 10, 13), 1.6, 72)},
+        {"name": "keys", "program": 0, "bar": held("mid", [(2, 1.5, 66), (5, 1.5, 62), (8, 3, 70), (14, 1.5, 62)])},
+        {"name": "lead", "program": 114, "bar": melody([  # стальные барабаны
+            "0 G4 2, 2 C5 2, 4 E5 3, 7 D5 1, 8 C5 4, 12 E5 4",
+            "0 A4 2, 2 C5 2, 4 E5 3, 7 D5 1, 8 C5 2, 10 A4 6",
+            "0 F5 3, 3 E5 1, 4 D5 4, 8 A4 4, 12 D5 4",
+            "0 B4 3, 3 D5 1, 4 G5 4, 8 F5 2, 10 D5 2, 12 B4 4",
+            "0 C5 2, 2 E5 2, 4 G5 3, 7 E5 1, 8 C5 4, 12 G5 4",
+            "0 A5 3, 3 G5 1, 4 E5 4, 8 C5 8",
+            "0 A4 2, 2 C5 2, 4 F5 4, 8 E5 2, 10 C5 2, 12 A4 4",
+            "0 B4 2, 2 D5 2, 4 G5 4, 8 D5 8",
+        ], 94)},
+        {"name": "sparkle", "channel": 9, "bar": lambda bar, c: [(s, COWBELL, 1, v) for s, v in
+            (((0, 84), (3, 66), (6, 74), (10, 74), (12, 66)) if bar % 2 == 0 else ((2, 74), (4, 66), (8, 84), (11, 66), (14, 74)))]},
+    ],
+}
+
+
+# ---------------------------------------------------------------- Регги
+def reggae_beat(bar, c):
+    hits = [(8, KICK, 1, 108), (8, RIM, 1, 90)] + [(s, HAT, 1, 70 if s % 4 == 2 else 48) for s in range(0, 16, 2)]
+    if bar % 4 == 3:
+        hits += [(12, SNARE, 1, 64), (14, SNARE, 1, 78), (14, OPEN_HAT, 2, 58)]
+    return hits
+
+
+REGGAE = {
+    "id": "reggae", "title": "Регги", "bpm": 75, "bars": 4,
+    "chords": chords("C F Am G"),
+    "parts": [
+        {"name": "beat", "channel": 9, "bar": reggae_beat},
+        {"name": "bass", "program": 33, "bar": lambda bar, c: [(0, c["root"], 3, 98), (4, c["low"][0] - 12, 1.8, 82), (6, c["root"], 1.8, 88),
+                                                              (10, c["fifth"], 1.8, 84), (12, c["root"], 3, 92)]},
+        {"name": "chords", "program": 27, "bar": offbeat("mid", (4, 12), 1.2, 84)},
+        {"name": "keys", "program": 16, "bar": offbeat("low", (2, 6, 10, 14), 1, 70)},
+        {"name": "lead", "program": 22, "bar": melody([
+            "0 E5 3, 3 D5 1, 4 C5 4, 8 G4 2, 10 C5 2, 12 E5 4",
+            "0 F5 3, 3 E5 1, 4 C5 4, 8 A4 8",
+            "0 A4 2, 2 C5 2, 4 E5 4, 8 D5 2, 10 C5 2, 12 A4 4",
+            "0 B4 3, 3 C5 1, 4 D5 4, 8 G4 6",
+        ], 88)},
+        {"name": "sparkle", "program": 13, "bar": lambda bar, c: [(s, c["high"][k], 2, v) for s, k, v in ((7, 0, 60), (8, 1, 64), (10, 2, 70), (14, 1, 56))]},
+    ],
+}
+
+
+# ---------------------------------------------------------------- Вторые мелодии (те же инструменты, новая музыка)
+def part_of(style, name, **changes):
+    return {**next(p for p in style["parts"] if p["name"] == name), **changes}
+
+
+def pop2_beat(bar, c):
+    hits = [(s, KICK, 1, 108) for s in (0, 6, 8)] + [(s, SNARE, 1, 96) for s in (4, 12)]
+    hits += [(s, HAT, 1, 66 if s % 4 == 2 else 52) for s in range(0, 16, 2)]
+    return hits + ([(0, CRASH, 4, 76)] if bar == 0 else [])
+
+
+POP2 = {**POP, "id": "pop-2", "title": "Поп, вторая мелодия", "bpm": 100,
+        "chords": [P_F, P_G, P_C, P_Am, P_F, P_G, P_C, P_C],
+        "parts": [
+            part_of(POP, "beat", bar=pop2_beat),
+            part_of(POP, "bass", bar=lambda bar, c: [(0, c["root"], 5, 100), (6, c["root"], 1.8, 84), (8, c["root"], 3, 94), (12, c["root"] + 7, 3, 84)]),
+            part_of(POP, "chords", bar=arp("guitar", [0, 1, 2, 3, 2, 3, 1, 2], 2, 3, 78, 64)),
+            part_of(POP, "keys", bar=held("piano", [(0, 3, 74), (4, 3, 62), (8, 3, 70), (12, 3, 62)])),
+            part_of(POP, "lead", bar=melody([
+                "0 A4 4, 4 C5 4, 8 F5 6, 14 E5 2", "0 D5 6, 6 B4 2, 8 G4 8",
+                "0 C5 4, 4 E5 4, 8 G5 6, 14 E5 2", "0 C5 6, 6 B4 2, 8 A4 8",
+                "0 F5 2, 2 F5 2, 4 A5 4, 8 G5 2, 10 F5 2, 12 C5 4", "0 D5 2, 2 D5 2, 4 G5 4, 8 F5 2, 10 D5 2, 12 B4 4",
+                "0 E5 4, 4 D5 2, 6 C5 2, 8 G4 4, 12 E5 4", "0 C5 12"], 92, shift=-12)),
+            part_of(POP, "sparkle", bar=arp("bell", [0, 1, 2, 1], 4, 3, 76, 62)),
+        ]}
+
+LULLABY2 = {**LULLABY, "id": "lullaby-2", "title": "Колыбельная, вторая мелодия",
+            "chords": [L_C, L_G, L_Am, L_Em, L_C, L_G, L_D, L_G],
+            "parts": [
+                part_of(LULLABY, "beat"), part_of(LULLABY, "bass"),
+                part_of(LULLABY, "chords", bar=arp("arp", [0, 1, 2, 3, 2, 1], 2, 4, 62, 52)),
+                part_of(LULLABY, "keys"),
+                part_of(LULLABY, "lead", bar=melody([
+                    "0 G4 4, 4 C5 4, 8 E5 4", "0 D5 8, 8 B4 4", "0 C5 4, 4 B4 4, 8 A4 4", "0 B4 12",
+                    "0 E5 4, 4 G5 4, 8 E5 4", "0 D5 4, 4 B4 4, 8 G4 4", "0 A4 4, 4 D5 4, 8 F#4 4", "0 G4 12"], 80)),
+                part_of(LULLABY, "sparkle", bar=lambda bar, c: [(0, c["hi"][0], 3, 58), (4, c["hi"][1], 3, 54), (8, c["hi"][2], 3, 50)]),
+            ]}
+
+# Рок: мажор вместо минора, мелодия короткими фразами.
+R_A = {"root": 45, "power": [45, 52, 57], "organ": [57, 61, 64], "hi": [76, 81, 85]}
+
+
+def rock2_bass(bar, c):
+    r = c["root"]
+    return [(0, r, 3, 106), (4, r, 1.7, 88), (6, r, 1.7, 88), (8, r, 3, 100), (12, r, 1.7, 88), (14, r + 7 if r < 43 else r - 5, 1.7, 90)]
+
+
+ROCK2 = {**ROCK, "id": "rock-2", "title": "Рок, вторая мелодия", "bpm": 120,
+         "chords": [R_G, R_D, R_Em, R_C, R_G, R_D, R_C, R_D],
+         "parts": [
+             part_of(ROCK, "beat"), part_of(ROCK, "bass", bar=rock2_bass),
+             part_of(ROCK, "chords", bar=held("power", [(0, 5.5, 106), (6, 1.4, 86), (8, 3.5, 98), (12, 3, 90)])),
+             part_of(ROCK, "keys", bar=held("organ", [(0, 3.5, 68), (4, 3.5, 60), (8, 7.5, 66)])),
+             part_of(ROCK, "lead", bar=melody([
+                 "0 D5 2, 2 D5 2, 4 B4 4, 8 G4 2, 10 B4 2, 12 D5 4",
+                 "0 F#5 6, 6 E5 2, 8 D5 8",
+                 "0 E5 2, 2 E5 2, 4 G5 4, 8 B4 2, 10 D5 2, 12 E5 4",
+                 "0 E5 4, 4 D5 2, 6 C5 2, 8 G4 8",
+                 "0 D5 2, 2 D5 2, 4 G5 4, 8 B5 4, 12 A5 2, 14 G5 2",
+                 "0 A5 6, 6 F#5 2, 8 D5 8",
+                 "0 E5 2, 2 G5 2, 4 C5 4, 8 E5 4, 12 G5 4",
+                 "0 F#5 4, 4 A5 4, 8 D5 8"], 100)),
+             part_of(ROCK, "sparkle", bar=lambda bar, c: [(s, TAMBOURINE, 1, 84 if s % 8 == 4 else 50) for s in range(0, 16, 2)]),
+         ]}
+
+
+# Классика: вальс на три четверти.
+def waltz_beat(bar, c):
+    return [(0, c["timp"], 3, 92)] + ([(s, c["timp"], 1, v) for s, v in ((8, 60), (9, 70), (10, 80), (11, 90))] if bar == 7 else [(8, c["timp"], 2, 60)])
+
+
+CLASSIC2 = {**CLASSIC, "id": "classic-2", "title": "Классика, вторая мелодия", "bpm": 120, "beats": 3,
+            "chords": [K_D, K_A, K_Bm, K_G, K_D, K_Em, K_A, K_D],
+            "parts": [
+                part_of(CLASSIC, "beat", bar=waltz_beat),
+                part_of(CLASSIC, "bass", bar=lambda bar, c: [(0, c["root"], 7.5, 86), (8, c["root"] + 7, 3.5, 68)]),
+                part_of(CLASSIC, "chords", bar=arp("harp", [0, 2, 3, 4, 3, 2], 2, 3, 76, 60)),
+                part_of(CLASSIC, "keys", bar=held("strings", [(0, 11.8, 62)])),
+                part_of(CLASSIC, "lead", bar=melody([
+                    "0 D5 4, 4 F#5 4, 8 A5 4", "0 C#6 8, 8 A5 4", "0 B5 4, 4 F#5 4, 8 D5 4", "0 G5 8, 8 B5 4",
+                    "0 A5 4, 4 F#5 4, 8 D5 4", "0 E5 4, 4 G5 4, 8 B5 4", "0 A5 4, 4 E5 4, 8 C#5 4", "0 D5 12"], 90)),
+                part_of(CLASSIC, "sparkle", bar=lambda bar, c: [(0, c["hi"][1], 3.6, 68), (4, c["hi"][0], 3.6, 58), (8, c["hi"][2], 3.6, 62)]),
+            ]}
+
+# Джаз: медленнее, мелодия начинается из-за такта.
+JAZZ2_CHORDS = [J_F, J_Dm7, J_Gm7, J_C7, J_F, J_D7, J_Gm7, J_C7]
+
+
+def jazz2_bass(bar, c):
+    nxt = JAZZ2_CHORDS[(bar + 1) % 8]["root"]
+    top = c["walk"][2]
+    approach = min((nxt - 1, nxt + 1, nxt + 11, nxt + 13), key=lambda p: abs(p - c["walk"][1]))
+    return [(S(0), c["walk"][0], 3.6, 96), (S(1), top, 3.6, 80), (S(2), c["walk"][1], 3.6, 88), (S(3), approach, 3.6, 80)]
+
+
+def jazz2_lead():
+    bars = [
+        [(0, 0, "C5", 6), (2, 0, "A4", 2.6), (2, 1, "C5", 1.3), (3, 0, "F5", 4)],
+        [(0, 0, "A4", 4), (1, 1, "C5", 1.3), (2, 0, "D5", 6)],
+        [(0, 0, "D5", 2.6), (0, 1, "F5", 1.3), (1, 0, "G5", 4), (2, 0, "D5", 2.6), (2, 1, "Bb4", 1.3), (3, 0, "G4", 4)],
+        [(0, 0, "E5", 6), (2, 0, "G5", 2.6), (2, 1, "E5", 1.3), (3, 0, "C5", 4)],
+        [(0, 0, "A5", 4), (1, 0, "F5", 2.6), (1, 1, "E5", 1.3), (2, 0, "C5", 6)],
+        [(0, 0, "F#5", 4), (1, 1, "A5", 1.3), (2, 0, "F#5", 2.6), (2, 1, "D5", 1.3), (3, 0, "C5", 4)],
+        [(0, 0, "Bb4", 2.6), (0, 1, "D5", 1.3), (1, 0, "F5", 4), (2, 0, "G5", 6)],
+        [(0, 0, "E5", 2.6), (0, 1, "D5", 1.3), (1, 0, "C5", 4), (2, 0, "G4", 6)],
+    ]
+    return lambda bar, c: [(S(b, o), n(p), length, 88) for b, o, p, length in bars[bar]]
+
+
+JAZZ2 = {**JAZZ, "id": "jazz-2", "title": "Джаз, вторая мелодия", "bpm": 100, "chords": JAZZ2_CHORDS,
+         "parts": [
+             part_of(JAZZ, "beat"), part_of(JAZZ, "bass", bar=jazz2_bass),
+             part_of(JAZZ, "chords"),
+             part_of(JAZZ, "keys", bar=held("comp", [(S(0, 1), 2, 66), (S(2), 3, 70)])),
+             part_of(JAZZ, "lead", bar=jazz2_lead()),
+             part_of(JAZZ, "sparkle", bar=lambda bar, c: [(S(1), c["top"][0], 3, 50), (S(1, 1), c["top"][1], 3, 54), (S(3), c["top"][2], 4, 58)]),
+         ]}
+
+DISCO2 = {**DISCO, "id": "disco-2", "title": "Диско, вторая мелодия", "bpm": 125,
+          "chords": [D_C, D_Am7, D_F, D_G, D_C, D_Am7, D_Dm7, D_G],
+          "parts": [
+              part_of(DISCO, "beat"),
+              part_of(DISCO, "bass", bar=lambda bar, c: [(s, c["root"] + up, 1.5, v) for s, up, v in
+                  ((0, 0, 102), (3, 0, 80), (4, 12, 90), (6, 0, 84), (8, 0, 98), (11, 0, 80), (12, 12, 90), (14, 7, 84))]),
+              part_of(DISCO, "chords"),
+              part_of(DISCO, "keys", bar=held("strings", [(0, 7.6, 66), (8, 7.6, 62)])),
+              part_of(DISCO, "lead", bar=melody([
+                  "0 G4 2, 3 C5 1, 4 E5 3, 8 G5 2, 10 E5 2, 12 C5 3",
+                  "0 A4 2, 3 C5 1, 4 E5 3, 8 A5 2, 10 G5 2, 12 E5 3",
+                  "0 F5 2, 3 E5 1, 4 C5 3, 8 A4 2, 10 C5 2, 12 F5 3",
+                  "0 D5 6, 8 B4 2, 10 D5 2, 12 G5 3",
+                  "0 E5 2, 3 E5 1, 4 G5 3, 8 C5 2, 10 D5 2, 12 E5 3",
+                  "0 C5 2, 3 D5 1, 4 E5 3, 8 A4 6",
+                  "0 D5 2, 3 F5 1, 4 A5 3, 8 F5 2, 10 E5 2, 12 D5 3",
+                  "0 G5 2, 3 F5 1, 4 D5 3, 8 B4 6"], 96)),
+              part_of(DISCO, "sparkle", bar=arp("hi", [2, 1, 0, 1], 4, 3, 62, 52)),
+          ]}
+
+COUNTRY2 = {**COUNTRY, "id": "country-2", "title": "Кантри, вторая мелодия", "bpm": 100,
+            "chords": chords("C F C G C F G C"),
+            "parts": [
+                part_of(COUNTRY, "beat", bar=lambda bar, c: [(s, KICK, 1, 98) for s in (0, 8, 10)] + [(s, SNARE, 1, 82) for s in (4, 12)]
+                        + [(s, HAT, 1, 58 if s % 4 == 0 else 44) for s in range(0, 16, 2)]),
+                part_of(COUNTRY, "bass", bar=lambda bar, c: [(0, c["root"], 5, 98), (6, c["root"], 1.7, 76), (8, c["fifth"], 5, 88), (14, c["fifth"], 1.7, 72)]),
+                part_of(COUNTRY, "chords", bar=arp("low", [0, 1, 2, 3, 2, 1, 2, 1], 2, 3, 76, 62)),
+                part_of(COUNTRY, "keys", bar=held("low", [(4, 1.5, 70), (6, 1.5, 58), (12, 1.5, 70), (14, 1.5, 58)])),
+                part_of(COUNTRY, "lead", bar=melody([
+                    "0 E5 4, 4 G5 4, 8 C5 6, 14 D5 2", "0 A4 4, 4 C5 4, 8 F5 8",
+                    "0 G5 4, 4 E5 2, 6 D5 2, 8 C5 4, 12 E5 4", "0 D5 6, 6 B4 2, 8 G4 8",
+                    "0 C5 2, 2 D5 2, 4 E5 4, 8 G5 6, 14 E5 2", "0 A5 4, 4 F5 2, 6 E5 2, 8 C5 8",
+                    "0 B4 4, 4 D5 4, 8 G5 4, 12 F5 2, 14 D5 2", "0 E5 4, 4 C5 12"], 90)),
+                part_of(COUNTRY, "sparkle", bar=held("high", [(2, 4, 56), (8, 7, 60)])),
+            ]}
+
+FOLK2 = {**FOLK, "id": "folk-2", "title": "Народная, вторая мелодия", "bpm": 100,
+         "chords": chords("G D G C G Em D G"),
+         "parts": [
+             part_of(FOLK, "beat", bar=lambda bar, c: [(s, TAMBOURINE, 1, v) for s, v in ((0, 96), (4, 76), (6, 56), (8, 90), (12, 76), (14, 60))]),
+             part_of(FOLK, "bass"),
+             part_of(FOLK, "chords", bar=held("mid", [(0, 7.6, 62), (8, 7.6, 58)])),
+             part_of(FOLK, "keys", bar=arp("low", [2, 2, 3, 3, 2, 2, 1, 1], 2, 1.6, 80, 64)),
+             part_of(FOLK, "lead", bar=melody([
+                 "0 B4 4, 4 D5 4, 8 G5 4, 12 D5 4", "0 A4 4, 4 D5 2, 6 E5 2, 8 F#5 8",
+                 "0 G5 4, 4 D5 4, 8 B4 2, 10 A4 2, 12 G4 4", "0 E5 6, 6 D5 2, 8 C5 8",
+                 "0 D5 2, 2 E5 2, 4 D5 4, 8 B4 4, 12 G4 4", "0 B4 4, 4 E5 4, 8 G5 8",
+                 "0 F#5 4, 4 E5 2, 6 D5 2, 8 A4 4, 12 D5 4", "0 B4 2, 2 A4 2, 4 G4 12"], 90)),
+             part_of(FOLK, "sparkle", bar=arp("high", [0, 2, 1, 2], 4, 2, 66, 54)),
+         ]}
+
+SAMBA2 = {**SAMBA, "id": "samba-2", "title": "Самба, вторая мелодия", "bpm": 120,
+          "chords": chords("Am Dm G C F Dm E Am"),
+          "parts": [
+              part_of(SAMBA, "beat"), part_of(SAMBA, "bass"),
+              part_of(SAMBA, "chords", bar=offbeat("low", (0, 4, 7, 10, 12), 1.6, 72)),
+              part_of(SAMBA, "keys", bar=held("mid", [(0, 1.5, 70), (3, 1.5, 62), (6, 3, 66), (11, 1.5, 62)])),
+              part_of(SAMBA, "lead", bar=melody([
+                  "0 A4 3, 3 C5 1, 4 E5 4, 8 C5 2, 10 E5 2, 12 A5 4", "0 F5 3, 3 E5 1, 4 D5 4, 8 A4 8",
+                  "0 G5 3, 3 F5 1, 4 D5 4, 8 B4 2, 10 D5 2, 12 G5 4", "0 E5 3, 3 D5 1, 4 C5 4, 8 G4 8",
+                  "0 A4 2, 2 C5 2, 4 F5 4, 8 A5 4, 12 F5 4", "0 D5 3, 3 F5 1, 4 A5 4, 8 F5 2, 10 D5 6",
+                  "0 B4 3, 3 D5 1, 4 E5 4, 8 G#5 4, 12 E5 4", "0 C5 2, 2 B4 2, 4 A4 12"], 94)),
+              part_of(SAMBA, "sparkle", bar=lambda bar, c: [(s, COWBELL, 1, v) for s, v in ((0, 84), (4, 70), (6, 62), (8, 80), (12, 70), (14, 62))]),
+          ]}
+
+REGGAE2 = {**REGGAE, "id": "reggae-2", "title": "Регги, вторая мелодия", "bpm": 80,
+           "chords": chords("Am G F E"),
+           "parts": [
+               part_of(REGGAE, "beat", bar=lambda bar, c: [(s, KICK, 1, 104) for s in (0, 8)] + [(8, RIM, 1, 90)] + [(s, HAT, 1, 66 if s % 4 == 2 else 46) for s in range(0, 16, 2)]),
+               part_of(REGGAE, "bass", bar=lambda bar, c: [(0, c["root"], 1.8, 98), (2, c["root"], 1.8, 84), (6, c["fifth"], 1.8, 84), (8, c["root"], 3, 94), (14, c["fifth"], 1.8, 80)]),
+               part_of(REGGAE, "chords"), part_of(REGGAE, "keys"),
+               part_of(REGGAE, "lead", bar=melody([
+                   "0 A4 2, 2 C5 2, 4 E5 4, 8 A5 4, 12 E5 4", "0 D5 3, 3 B4 1, 4 G4 4, 8 B4 2, 10 D5 6",
+                   "0 C5 3, 3 D5 1, 4 F5 4, 8 C5 2, 10 A4 6", "0 B4 2, 2 D5 2, 4 E5 4, 8 G#4 4, 12 B4 4"], 88)),
+               part_of(REGGAE, "sparkle", bar=lambda bar, c: [(s, c["high"][k], 2, v) for s, k, v in ((2, 2, 62), (4, 1, 58), (6, 0, 64), (14, 2, 56))]),
+           ]}
+
+# Первые мелодии, затем вторые — в том же порядке.
+STYLES = [POP, ROCK, CLASSIC, JAZZ, LULLABY, DISCO, COUNTRY, FOLK, SAMBA, REGGAE,
+          POP2, ROCK2, CLASSIC2, JAZZ2, LULLABY2, DISCO2, COUNTRY2, FOLK2, SAMBA2, REGGAE2]
 
 # Громкость каждой роли (RMS, дБ) — одинаковая во всех стилях, по одобренному «попу».
 LEVELS = {"beat": -24.0, "bass": -22.0, "chords": -25.3, "keys": -26.7, "lead": -21.4, "sparkle": -27.2}
