@@ -41,6 +41,9 @@ export function updateMenuReturnNavigation(
     return;
   }
   if (toPath === sourceMenu && restore === "1") return;
+  // A game that only updates its own address (e.g. «Танцы пони» stores the dance mode in the
+  // query) is still the launched game; «В меню» must keep the list, search and scroll.
+  if (toPath === fromPath && toPath === `/games/${menuReturnContext.gameId}`) return;
   clearMenuReturn();
 }
 
